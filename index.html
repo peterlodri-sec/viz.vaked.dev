@@ -32,8 +32,8 @@
 
   #panel{position:fixed;top:0;left:0;height:100%;width:308px;z-index:7;padding:84px 18px 18px;overflow-y:auto;
     contain:layout style;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
-    background:linear-gradient(100deg,rgba(6,12,20,.92),rgba(4,9,16,.84));backdrop-filter:blur(22px) saturate(1.1) brightness(.5);
-    -webkit-backdrop-filter:blur(22px) saturate(1.1) brightness(.5);border-right:1px solid var(--line);transition:transform .4s cubic-bezier(.22,1,.36,1);transform:translateX(0);text-shadow:0 1px 2px rgba(0,0,0,.55)}
+    background:rgba(11,17,22,.92);backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);border-right:1px solid var(--line);transition:transform .3s ease;transform:translateX(0)}
   #panel.hidden{transform:translateX(-100%)}
   #panel.hidden.peek{transform:translateX(0)}
   /* collapse chevron — pinned to top of the panel, rides with it */
@@ -2611,8 +2611,8 @@ let sceneA, sceneB, transTex, sceneW=2, sceneH=2;
 function allocScene(w,h){ sceneW=w; sceneH=h; sceneA=makeTarget(w,h); sceneB=makeTarget(w,h); transTex=makeTarget(w,h); }
 
 function resize(){
-  const DPR=Math.min(window.devicePixelRatio||1, 2);
-  const w=Math.floor(innerWidth*DPR), h=Math.floor(innerHeight*DPR);
+  const DPR=Math.min(window.devicePixelRatio||1, 1.25);
+  const w=Math.min(1920, Math.floor(innerWidth*DPR)), h=Math.min(1080, Math.floor(innerHeight*DPR));
   canvas.width=w; canvas.height=h; canvas.style.width=innerWidth+'px'; canvas.style.height=innerHeight+'px';
   allocScene(Math.max(2,w), Math.max(2,h));
   S.reseed=2;
@@ -2658,7 +2658,11 @@ function setCommon(p,rx,ry){
 }
 
 /* ============================== RENDER LOOP ============================== */
-function frame(){
+let kinEco = true, kinPaused = false, kinLastPaint = 0;
+function frame(ts){
+  if(document.hidden || kinPaused){ requestAnimationFrame(frame); return; }
+  if(kinEco && ts && (ts - kinLastPaint) < 32){ requestAnimationFrame(frame); return; }
+  kinLastPaint = ts || performance.now();
   const now=performance.now()/1000; let dt=now-S.last; S.last=now; if(dt>0.1) dt=0.1;
   S.time += dt;
   if(S.transEnv>0) S.transEnv=Math.max(0, S.transEnv - dt/0.7);   // ~0.7s scene transition
