@@ -501,6 +501,22 @@
    Colour in OKLab. Flicker drive ~10 Hz. See SCIENCE.md / the 𝒾 card for cites.
 ============================================================================ */
 
+/* ── WASM kernel — integer-only p/q · SPQT base-243 · 432 Hz phase ──────────
+   Embedded as base64 by build.mjs so the app stays one self-contained file.
+   No float anywhere in the module; u32 returns arrive signed in JS → >>>0. */
+const WKS_B64 = "__WASM_B64__";
+let WKS = null;
+async function bootKernel(){
+  if (!WKS_B64 || WKS_B64.length < 32 || typeof WebAssembly !== "object") return false;
+  try {
+    const bin = Uint8Array.from(atob(WKS_B64), c => c.charCodeAt(0));
+    const { instance } = await WebAssembly.instantiate(bin, {});
+    WKS = instance.exports;
+    document.documentElement.dataset.wasm = "1";
+    return true;
+  } catch (e) { WKS = null; return false; }
+}
+
 const canvas = document.getElementById('gl');
 const gl = canvas.getContext('webgl2', {antialias:false, preserveDrawingBuffer:true, alpha:false});
 if(!gl){ document.getElementById('fatal').style.display='grid'; throw new Error('no webgl2'); }
@@ -1523,7 +1539,7 @@ vec3 blaschkeMode(vec2 p, float t){
    (c2, r); so the four iso-circles equal four chosen, provably-disjoint circles.
    Inside iso-circle k we apply gen k (it expands the disc back out); points on the
    Cantor limit set keep re-entering some disc, points off it escape in a few steps.
-   ============================================================================ */
+============================================================================ */
 
 
 /* Apply a Mobius map stored as two complex pairs:
@@ -3306,7 +3322,15 @@ function updateMathHUD(){
     const up=S.timeline.drops.filter(d=>d>ct)[0];
     L.push(`<span class="aud">✦ timeline · ${S.timeline.drops.length} drops · ${S.timeline.sections.length} sections · t=${_f(ct,1)}s${up!==undefined?` · next drop ${_f(up-ct,1)}s`:''}</span>`); }
     L.push(`<span class="eq">📡 ESP32 TRIAD {<3,<3,<3}+1 · ADA*432Hz · VAK/\\528Hz · OMNoo852Hz · +1 963Hz</span>`);
-  L.push(`<span class="fps">${S._fps|0} fps · ${MODES.length} states · OKLab</span>`);
+  if (WKS) {
+    const g = WKS.gcd_u32(432, 963);
+    const q = WKS.pq_cmp(432, 963, 9, 19);
+    const seal = WKS.spqt5(1, 0, -1, 1, 0);
+    const ph = WKS.wave_phase(Math.floor(S.time * 432) | 0, 432, 44100) >>> 0;
+    const nand = WKS.ternary_nand(1, 1);
+    L.push(`<span class="hot">⚙ wasm · gcd(432,963)=${g} · pq(432/963 ${q<0?'<':q>0?'>':'='} 9/19)=${q} · spqt=${seal} · NAND(+1,+1)=${nand} · φ432=0x${ph.toString(16).padStart(8,'0')}</span>`);
+  }
+  L.push(`<span class="fps">${S._fps|0} fps · ${MODES.length} states · OKLab${WKS?' · wasm✓':''}</span>`);
   document.getElementById('mathHUD').innerHTML=L.join('<br>');
 }
 bindToggle('tgMath','math',v=>{ document.getElementById('mathHUD').classList.toggle('on',v); if(v) updateMathHUD();
@@ -3556,6 +3580,7 @@ document.querySelectorAll('#panel input[type=range]').forEach(el=>{ el.addEventL
 buildUI(); buildSubstanceUI(); buildAudioMeter(); buildFlipsUI(); buildScenesUI();
 ['tgChoreo','tgJourney','tgRay','tgDrop','tgCine','tgTrans'].forEach(idd=>{ const e=document.getElementById(idd); if(e) e.classList.add('on'); }); // default-on: choreography · autopilot · 3D · drop-detect · cinematic · transitions
 refreshDevices();
+bootKernel();
 requestAnimationFrame(frame);
 console.log('%cENTHEA','color:#b48bff;font-size:20px;font-weight:bold','— neural-field engine online. mathematics of hallucination running.');
 </script>

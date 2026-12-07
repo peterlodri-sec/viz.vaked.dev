@@ -82,6 +82,28 @@ const GUARD = DEBUG ? '' : [
 const b64 = (buf) => createHash('sha256').update(buf).digest('base64');
 const bytes = (p) => (existsSync(p) ? statSync(p).size : 0);
 
+/* wasm/kernel.rs → wasm/kernel.wasm (integer-only, no_std), rebuilt only when
+   the source is newer; returned base64 for inlining into index.html. */
+function wasmB64() {
+  const src = join(ROOT, 'wasm', 'kernel.rs');
+  const out = join(ROOT, 'wasm', 'kernel.wasm');
+  if (!existsSync(src)) return '';
+  if (!existsSync(out) || statSync(src).mtimeMs > statSync(out).mtimeMs) {
+    const tmp = join(tmpdir(), 'stw-kernel.wasm');
+    const rc = spawnSync('rustc', [
+      '--target', 'wasm32-unknown-unknown', '-O', '-C', 'opt-level=z',
+      '-C', 'lto=fat', '-C', 'panic=abort', '--crate-type=cdylib',
+      src, '-o', tmp,
+    ], { stdio: ['ignore', 'pipe', 'pipe'] });
+    if (rc.status !== 0) throw new Error(`rustc failed:\n${rc.stderr}`);
+    const wo = spawnSync('wasm-opt', ['-Oz', '--strip-debug', '--strip-producers', tmp, '-o', out], { stdio: ['ignore', 'pipe', 'pipe'] });
+    rmSync(tmp, { force: true });
+    if (wo.status !== 0) throw new Error(`wasm-opt failed:\n${wo.stderr}`);
+    console.log(`    wasm: built wasm/kernel.wasm (${bytes(out)} B)`);
+  }
+  return readFileSync(out).toString('base64');
+}
+
 /* exact bytes between the tags of every inline <script>/<style> */
 function inlineHashes(html) {
   const out = [];
@@ -95,11 +117,12 @@ function inlineHashes(html) {
   return out;
 }
 
-function minify(src, dst) {
+function minify(src, dst, repl = {}) {
   const html = readFileSync(src, 'utf8');
-  const prepared = GUARD && /<head[\s>]/i.test(html)
+  let prepared = GUARD && /<head[\s>]/i.test(html)
     ? html.replace(/<head(\s[^>]*)?>/i, (m) => m + '\n' + GUARD)
     : html;
+  for (const [k, v] of Object.entries(repl)) prepared = prepared.split(k).join(v);
   const staged = join(tmpdir(), `stw-stage-${basename(src)}`);
   writeFileSync(staged, prepared);
   const args = [staged, '--output', dst, '--minify-js', '--minify-css', '--minify-doctype', '--keep-closing-tags'];
@@ -123,7 +146,7 @@ function cspFor(site, entries) {
     "frame-ancestors 'none'",
     "object-src 'none'",
     "frame-src 'none'",
-    `script-src 'self' ${scripts.join(' ')}`,
+    `script-src 'self' 'wasm-unsafe-eval' ${scripts.join(' ')}`,
     `style-src 'self' ${styles.join(' ')}`,
     "style-src-attr 'unsafe-inline'",
     `img-src ${site.img}`,
@@ -253,17 +276,26 @@ for (const site of SITES) {
   if (site.key === 'enthea') landingExtras(out);
 
   const hashes = [];
+  const repl = site.key === 'viz' ? { __WASM_B64__: wasmB64() } : {};
+  if (site.key === 'viz' && !repl.__WASM_B64__) throw new Error('wasm kernel missing — wasm/kernel.wasm not built');
+
   for (const [p, d] of site.pages) {
     const src = join(ROOT, p);
     if (!existsSync(src)) continue;
     const dst = join(out, d);
-    minify(src, dst);
+    minify(src, dst, repl);
     hashes.push(...inlineHashes(readFileSync(dst, 'utf8')));
     report(`${p} → ${d}`, src, dst);
   }
 
   const uniq = [...new Map(hashes.map((h) => [h.hash, h])).values()];
   const csp = cspFor(site, uniq);
+  if (site.key === 'viz') {
+    if (readFileSync(join(out, 'index.html'), 'utf8').includes('__WASM_B64__')) {
+      throw new Error('wasm placeholder survived the build');
+    }
+    if (!csp.includes('wasm-unsafe-eval')) throw new Error('CSP is missing wasm-unsafe-eval');
+  }
   writeFileSync(join(out, '_headers'), headersFile(csp, site.perm));
   writeFileSync(join(out, '_worker.js'), workerFile(site, csp, site.perm));
   console.log(`    csp: ${uniq.length} hash(es) (${uniq.filter((h) => h.kind === 'script').length} script / ${uniq.filter((h) => h.kind === 'style').length} style) · ${csp.length} chars · worker + _headers written`);
