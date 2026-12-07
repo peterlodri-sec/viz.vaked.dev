@@ -51,10 +51,6 @@
 <link rel="mask-icon" href="favicon.svg" color="#05060a" />
 <link rel="manifest" href="site.webmanifest" />
 <link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt" />
-<link rel="preconnect" href="https://esp32.vaked.dev" crossorigin />
-<link rel="dns-prefetch" href="https://esp32.vaked.dev" />
-<link rel="preconnect" href="https://music.vaked.dev" crossorigin />
-<link rel="dns-prefetch" href="https://music.vaked.dev" />
 <!-- speculation rules: warm up the only sibling page -->
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"href_matches":"/voice*"},"eagerness":"moderate"}]}
@@ -62,17 +58,38 @@
 <!-- GEO / AI-SEO: structured data (Google, Bing, ChatGPT, Perplexity, Claude) -->
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"WebApplication","@id":"https://viz.vaked.dev/#app","name":"ENTHEA","alternateName":["viz.vaked.dev","ENTHEA altered-state visual synthesizer"],"url":"https://viz.vaked.dev/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires WebGL2 and the Web Audio API","softwareVersion":"2.42.8","inLanguage":"en","isAccessibleForFree":true,"image":"https://viz.vaked.dev/og-image.png","screenshot":"https://viz.vaked.dev/og-image.png","datePublished":"2026-08-25","dateModified":"2026-12-06","license":"https://www.gnu.org/licenses/agpl-3.0.html","description":"Real-time psychedelic visual synthesizer with 29 WebGL2 states: Klüver form constants, Turing reaction-diffusion, Gray-Scott, Mandelbox raymarching, Chladni cymatics, hyperbolic tiling, PSL(2,Z) and more — driven by live audio, MIDI, Web Serial and ESP32 Triad telemetry.","keywords":"psychedelic visualizer, WebGL2, generative art, audio reactive, Klüver, Turing, Gray-Scott, Mandelbox, Chladni, oscilloscope, ESP32, 432Hz","featureList":["29 real-time WebGL2 states","audio-reactive synthesis with beat tracking","vector oscilloscope and spectrum HUD","WebMIDI CC mapping","Web Serial ESP32 Triad bridge","zero external assets, single HTML file"],"author":{"@type":"Person","name":"Péter Lódri","url":"https://vaked.dev/","sameAs":["https://github.com/peterlodri-sec"]},"publisher":{"@type":"Organization","name":"8b-is","url":"https://8b.is/"},"sameAs":["https://github.com/peterlodri-sec/viz.vaked.dev","https://codeberg.org/peterlodri-sec/viz.vaked.dev","https://git.8s.is/8b-is/stw-enthea-8b"]},
+{"@type":"WebApplication","@id":"https://viz.vaked.dev/#app","name":"ENTHEA","alternateName":["viz.vaked.dev","ENTHEA altered-state visual synthesizer"],"url":"https://viz.vaked.dev/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires WebGL2 and the Web Audio API","softwareVersion":"2.43.0","inLanguage":"en","isAccessibleForFree":true,"image":"https://viz.vaked.dev/og-image.png","screenshot":"https://viz.vaked.dev/og-image.png","datePublished":"2026-08-25","dateModified":"2026-12-06","license":"https://www.gnu.org/licenses/agpl-3.0.html","description":"Real-time psychedelic visual synthesizer with 30 WebGL2 states: continued-fraction phases, Gaussian primality tests, and 29 original states — driven by live audio, MIDI, Web Serial and ESP32 Triad telemetry.","keywords":"psychedelic visualizer, WebGL2, generative art, audio reactive, Klüver, Turing, Gray-Scott, Mandelbox, Chladni, oscilloscope, ESP32, 432Hz","featureList":["29 real-time WebGL2 states","audio-reactive synthesis with beat tracking","vector oscilloscope and spectrum HUD","continued fraction phases","Gaussian integer primality","WebMIDI CC mapping","Web Serial ESP32 Triad bridge","zero external assets, single HTML file"],"author":{"@type":"Person","name":"Péter Lódri","url":"https://vaked.dev/","sameAs":["https://github.com/peterlodri-sec"]},"publisher":{"@type":"Organization","name":"8b-is","url":"https://8b.is/"},"sameAs":["https://github.com/peterlodri-sec/viz.vaked.dev","https://codeberg.org/peterlodri-sec/viz.vaked.dev","https://git.8s.is/8b-is/stw-enthea-8b"]},
 {"@type":"WebSite","@id":"https://viz.vaked.dev/#site","url":"https://viz.vaked.dev/","name":"ENTHEA","inLanguage":"en","publisher":{"@id":"https://viz.vaked.dev/#app"}},
 {"@type":"Person","@id":"https://vaked.dev/#peter","name":"Péter Lódri","url":"https://vaked.dev/","jobTitle":"Architect of structural honesty","knowsAbout":["WebGL","Web Audio","balanced ternary","generative geometry"],"sameAs":["https://github.com/peterlodri-sec","https://git.8s.is/8b-is"]}
 ]}
 </script>
 <style>
+  @property --asc { syntax: "<number>"; inherits: false; initial-value: 0; }
+  @property --chaos { syntax: "<number>"; inherits: false; initial-value: 0.3; }
+  @property --dose { syntax: "<number>"; inherits: false; initial-value: 0.15; }
+  @property --speed { syntax: "<number>"; inherits: false; initial-value: 1.0; }
+  @property --cplx { syntax: "<number>"; inherits: false; initial-value: 1.0; }
+  @property --sym { syntax: "<number>"; inherits: false; initial-value: 0; }
+  @property --trail { syntax: "<number>"; inherits: false; initial-value: 0.0; }
+  @property --fhz { syntax: "<number>"; inherits: false; initial-value: 0; }
+  @property --tone { syntax: "<number>"; inherits: false; initial-value: 0.00; }
+  @property --wallScale { syntax: "<number>"; inherits: false; initial-value: 1.0; }
+  @property --aevol { syntax: "<number>"; inherits: false; initial-value: 1.0; }
+  @property --turing { syntax: "<number>"; inherits: false; initial-value: 0; }
+  @property --gray { syntax: "<number>"; inherits: false; initial-value: 0; }
+  @property --mandel { syntax: "<number>"; inherits: false; initial-value: 0; }
+  @property --psl { syntax: "<number>"; inherits: false; initial-value: 0; }
+  @property --phase { syntax: "<number>"; inherits: false; initial-value: 0; }
+
   :root{
     --bg:#05060a; --ink:#e7e2f7; --dim:#9a93b8; --line:rgba(170,150,255,.18);
     --glass:rgba(11,10,21,.80); --accent:#b48bff; --accent2:#62e6c9;
     --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
     --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,system-ui,sans-serif;
+    /* SOTA custom properties — HUD numeric parameters registered via @property */
+    --asc:0; --chaos:0.3; --dose:0.15; --speed:1.0; --cplx:1.0;
+    --sym:0; --trail:0.0; --fhz:0; --tone:0.00; --wallScale:1.0;
+    --aevol:1.0; --turing:0; --gray:0; --mandel:0; --psl:0; --phase:0;
   }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   html,body{margin:0;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans)}
@@ -948,6 +965,398 @@ const SUBSTANCES = [
     sig:'An oneirogen: it induces a long, dark, waking-dream "panoramic life-review" — more autobiographical movie than abstract geometry. Evoked as a slow, deep, nocturnal flow. The Bwiti sacrament.',
     safe:SAFE_GENERIC+' Real cardiac (QT-prolongation) risk — genuinely dangerous; used under medical supervision.',
     refs:['Alper (2001) — ibogaine pharmacology','Bwiti ethnobotany; oneirogen phenomenology'] },
+  { id:'dom', name:'DOM', glyph:'🔺', klass:'phenethylamine · potent psychedelic', duration:'4–8 h',
+    mode:2, palette:1, dose:0.50, speed:0.8, cplx:0.70, sym:7, trail:0.50,
+    fx:{satBase:1.2,satGain:1.2,chromaGain:1.8,hueRate:0.05,pulse:0.15,pulseRate:4},
+    arc:{dur:200,up:0.25,plat:0.4,comeupMode:2},
+    sig:'Phenethylamine psychedelia with intense visual geometry, crisp primary colours and persistent tracers. Strong body load; set & setting critical.',
+    safe:SAFE_GENERIC+' Phenethylamine — notable for long duration and intense geometric visuals.',
+    refs:['Shulgin & Shulgin, PiHKAL','PsychonautWiki DOM SEI'] },
+  { id:'pce', name:'PCE', glyph:'🜜', klass:'dissociative · arylcyclohexylamine', duration:'30–60 min',
+    mode:5, palette:3, dose:0.30, speed:1.2, cplx:0.50, sym:5, trail:0.55,
+    fx:{satBase:0.7,satGain:0.3,chromaGain:0.5,hueRate:0.01,voidness:0.6,feedGain:0.7,zoom:0.03,pulse:0.2,pulseRate:2},
+    arc:{dur:80,up:0.15,plat:0.4,comeupMode:4},
+    sig:'Dissociative nodelay: low colour, high void. Rapid onset tunnel-vision and "k-hole" sensations; body feels heavy and detached.',
+    safe:SAFE_GENERIC+' Dissociative — notable for rapid onset and strong detachment; carries distinct risk profile.',
+    refs:['PCE phenomenology','PsychonautWiki SEI'] },
+  { id:'al-lad', name:'AL-LAD', glyph:'⚡', klass:'tryptamine · psychedelic', duration:'4–6 h',
+    mode:0, palette:0, dose:0.55, speed:1.0, cplx:0.65, sym:6, trail:0.45,
+    fx:{satBase:1.1,satGain:1.1,chromaGain:1.5,hueRate:0.03,grainBase:0.015},
+    arc:{dur:200,up:0.25,plat:0.4,comeupMode:2},
+    sig:'Analog of ALD-52 with allyl group; visuals similar to LSD but often described as cleaner and more transparent. Strong geometrical patterning.',
+    safe:SAFE_GENERIC+' Research chemical; limited human data.',
+    refs:['TiHKAL · AL-LAD', 'PsychonautWiki SEI'] },
+  { id:'dbt', name:'DBT', glyph:'💊', klass:'phenethylamine · substituted T', duration:'6–8 h',
+    mode:2, palette:1, dose:0.60, speed:0.7, cplx:0.65, sym:7, trail:0.50,
+    fx:{satBase:1.15,satGain:0.9,chromaGain:1.4,hueRate:0.04,grainBase:0.02},
+    arc:{dur:250,up:0.30,plat:0.45,comeupMode:2},
+    sig:'N-Butyl chain extends duration and body load; visuals similar to DOM but longer and more sedating.',
+    safe:SAFE_GENERIC+' N-alkyl phenethylamines have long duration profiles.',
+    refs:['TiHKAL · DBT', 'Shulgin entry'] },
+  { id:'det', name:'DET', glyph:'🗯', klass:'tryptamine · psychedelic', duration:'6–8 h',
+    mode:0, palette:0, dose:0.60, speed:0.8, cplx:0.70, sym:6, trail:0.50,
+    fx:{satBase:1.1,satGain:1.0,chromaGain:1.6,hueRate:0.04,grainBase:0.02},
+    arc:{dur:220,up:0.28,plat:0.45,comeupMode:2},
+    sig:'Diethyl homolog of DMT; often described as more visual and spiritual than DMT, with longer duration.',
+    safe:SAFE_GENERIC+' Trytophan-derived; similar safety to DMT.',
+    refs:['TiHKAL · DET', 'Erowid DET'] },
+  { id:'dipt', name:'DIPT', glyph:'🔷', klass:'tryptamine · psychedelic', duration:'4–6 h',
+    mode:0, palette:0, dose:0.55, speed:1.0, cplx:0.70, sym:6, trail:0.45,
+    fx:{satBase:1.2,satGain:1.2,chromaGain:1.8,hueRate:0.05,grainBase:0.015,pulse:0.1,pulseRate:4},
+    arc:{dur:180,up:0.25,plat:0.4,comeupMode:2},
+    sig:'Diisopropyl homolog of DMT; minimal visuals at low doses, strong body load and \u2018fun\u2019 geometry at higher doses.',
+    safe:SAFE_GENERIC+' Often used recreationally; body load can be challenging.',
+    refs:['TiHKAL · DIPT', 'Shulgin entry'] },
+  { id:'aom', name:'alpha,O-DMS', glyph:'🔬', klass:'tryptamine · methylated', duration:'6–8 h',
+    mode:1, palette:1, dose:0.50, speed:0.6, cplx:0.55, sym:6, trail:0.45,
+    fx:{satBase:1.0,satGain:0.8,hueRate:0.02,grainBase:0.03},
+    arc:{dur:260,up:0.30,plat:0.5,comeupMode:0},
+    sig:'5-MeO-alpha-methyl-DMT analog; mix of DMT-like breakthrough and longer duration body effects.',
+    safe:SAFE_GENERIC+' Methylation changes duration and quality significantly.',
+    refs:['TiHKAL · alpha,O-DMS'] },
+  { id:'dmt', name:'DMT', glyph:'🌀', klass:'tryptamine · breakthrough', duration:'5–20 min',
+    mode:6, palette:5, dose:0.95, speed:1.6, cplx:0.95, sym:7, trail:0.60,
+    fx:{satBase:1.2,satGain:0.6,chromaGain:2.2,hueRate:0.08,feedGain:0.7,pulse:0.10,pulseRate:8,zoom:0.018},
+    arc:{dur:70,up:0.08,plat:0.35,comeupMode:0},
+    sig:'The spirit molecule; near-instant breakthrough into a hyper-saturated, hyper-symmetric, fractally dense chamber \u2014 here the speculative hyperbolic geometry. Kaleidoscopic lattices and the \u2018chrysanthemum\u2019.',
+    safe:SAFE_GENERIC,
+    refs:['TiHKAL · DMT', 'Strassman (2001)'] },
+  { id:'2admt', name:'2,alpha-DMT', glyph:'📐', klass:'tryptamine · dimethylated', duration:'6–8 h',
+    mode:1, palette:1, dose:0.50, speed:0.7, cplx:0.60, sym:6, trail:0.45,
+    fx:{satBase:1.05,satGain:0.9,hueRate:0.02,grainBase:0.02},
+    arc:{dur:240,up:0.30,plat:0.45,comeupMode:0},
+    sig:'2,alpha-Dimethyltryptamine; alpha-methyl substitution changes duration and visual character.',
+    safe:SAFE_GENERIC+ ' Alpha-substituted tryptamines have longer come-ups.',
+    refs:['TiHKAL · 2,alpha-DMT'] },
+  { id:'andmt', name:'alpha,N-DMT', glyph:'🅰', klass:'tryptamine · dimethylated', duration:'6–8 h',
+    mode:1, palette:1, dose:0.50, speed:0.7, cplx:0.60, sym:6, trail:0.45,
+    fx:{satBase:1.05,satGain:0.9,hueRate:0.02,grainBase:0.02},
+    arc:{dur:240,up:0.30,plat:0.45,comeupMode:0},
+    sig:'alpha,N-Dimethyltryptamine; alpha-methyl substitution with N-methyl group.',
+    safe:SAFE_GENERIC+ ' Alpha-methyltryptamines are well-studied phenethylamine analogs.',
+    refs:['TiHKAL · alpha,N-DMT'] },
+  { id:'dpt', name:'DPT', glyph:'🔶', klass:'tryptamine · psychedelic', duration:'5–8 h',
+    mode:0, palette:0, dose:0.50, speed:0.8, cplx:0.70, sym:7, trail:0.50,
+    fx:{satBase:1.1,satGain:1.0,chromaGain:1.5,hueRate:0.04,grainBase:0.02,pulse:0.12,pulseRate:3},
+    arc:{dur:200,up:0.25,plat:0.4,comeupMode:2},
+    sig:'Dipropyl homolog of DMT; often very body-heavy with geometric visuals at higher doses.',
+    safe:SAFE_GENERIC+ ' Longer chain homologs increase duration and body load.',
+    refs:['TiHKAL · DPT', 'Shulgin entry'] },
+  { id:'eipt', name:'EIPT', glyph:'🔧', klass:'tryptamine · ethyl-isopropyl', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.7, cplx:0.65, sym:6, trail:0.45,
+    fx:{satBase:1.15,satGain:0.9,chromaGain:1.4,hueRate:0.04,grainBase:0.02},
+    arc:{dur:250,up:0.30,plat:0.45,comeupMode:2},
+    sig:'N-Ethyl-N-isopropyltryptamine; mixed ethyl/isopropyl chain produces unique visual effects.',
+    safe:SAFE_GENERIC+ ' Ethyl/isopropyl chain combinations are less common in TIHKAL.',
+    refs:['TiHKAL · EIPT'] },
+  { id:'aet', name:'alpha-ET', glyph:'🅰', klass:'tryptamine · ethyl-T', duration:'6–10 h',
+    mode:0, palette:0, dose:0.50, speed:0.5, cplx:0.55, sym:6, trail:0.55,
+    fx:{satBase:1.0,satGain:0.8,hueRate:0.03,grainBase:0.02},
+    arc:{dur:300,up:0.35,plat:0.5,comeupMode:1},
+    sig:'alpha-Ethyltryptamine; extended duration with strong stimulant character.',
+    safe:SAFE_GENERIC+ ' alpha-ET has significant stimulant liability.',
+    refs:['TiHKAL · alpha-ET', 'Known for extended duration'] },
+  { id:'eth-lad', name:'ETH-LAD', glyph:'🧪', klass:'tryptamine · analog', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:1.0, cplx:0.65, sym:6, trail:0.45,
+    fx:{satBase:1.1,satGain:1.1,chromaGain:1.5,hueRate:0.03,grainBase:0.015},
+    arc:{dur:200,up:0.25,plat:0.4,comeupMode:2},
+    sig:'Ethyl analog of AL-LAD; similar visuals to AL-LAD but with ethyl instead of allyl group.',
+    safe:SAFE_GENERIC+ ' Ethyl analog; limited human data.',
+    refs:['TiHKAL · ETH-LAD', 'Analog of AL-LAD'] },
+  { id:'harmaline', name:'Harmaline', glyph:'🕯', klass:'β-carboline · harmala', duration:'4–6 h',
+    mode:2, palette:2, dose:0.40, speed:0.5, cplx:0.40, sym:5, trail:0.45,
+    fx:{satBase:0.9,satGain:0.5,hueRate:0.01,voidness:0.3,feedGain:0.5},
+    arc:{dur:180,up:0.30,plat:0.4,comeupMode:2},
+    sig:'Harmala alkaloid found in ayahuasca; dreamy, oneiric state with vivid geometry.',
+    safe:SAFE_GENERIC+ ' MAOI activity; interacts with tyramine-rich foods.',
+    refs:['TiHKAL · Harmaline', 'Carodory & Doering (1961)'] },
+  { id:'harmine', name:'Harmine', glyph:'🜂', klass:'β-carboline · harmala', duration:'4–6 h',
+    mode:2, palette:2, dose:0.40, speed:0.5, cplx:0.40, sym:5, trail:0.45,
+    fx:{satBase:0.9,satGain:0.5,hueRate:0.01,voidness:0.3,feedGain:0.5},
+    arc:{dur:180,up:0.30,plat:0.4,comeupMode:2},
+    sig:'The most prominent β-carboline; smooth, warm geometry with mild closed-eye visuals.',
+    safe:SAFE_GENERIC+ ' MAOI activity; found in ayahuasca.',
+    refs:['TiHKAL · Harmine', 'Garcia (1988)'] },
+  { id:'4-ho-dbt', name:'4-HO-DBT', glyph:'🟦', klass:'tryptamine · 4-hydroxy-dibutyl', duration:'6–8 h',
+    mode:2, palette:1, dose:0.55, speed:0.6, cplx:0.65, sym:7, trail:0.50,
+    fx:{satBase:1.1,satGain:0.9,chromaGain:1.4,hueRate:0.04,grainBase:0.02},
+    arc:{dur:250,up:0.30,plat:0.45,comeupMode:2},
+    sig:'4-Hydroxy-Di-n-butyltryptamine; butyl chain provides unique visual geometry.',
+    safe:SAFE_GENERIC+ ' N-alkyl chain length modifies duration and visual character.',
+    refs:['TiHKAL · 4-HO-DBT'] },
+  { id:'4-ho-det', name:'4-HO-DET', glyph:'🟪', klass:'tryptamine · 4-hydroxy-diethyl', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.8, cplx:0.65, sym:7, trail:0.50,
+    fx:{satBase:1.1,satGain:1.0,chromaGain:1.6,hueRate:0.04,grainBase:0.02},
+    arc:{dur:220,up:0.28,plat:0.45,comeupMode:2},
+    sig:'4-Hydroxy-diethyltryptamine; ethyl substitution provides smoother come-down than DET.',
+    safe:SAFE_GENERIC+ ' 4-HO analogs often described as gentler than freebase.',
+    refs:['TiHKAL · 4-HO-DET', 'Shulgin entry'] },
+  { id:'4-ho-dipt', name:'4-HO-DIPT', glyph:'🟧', klass:'tryptamine · 4-hydroxy-diisopropyl', duration:'4–6 h',
+    mode:0, palette:0, dose:0.50, speed:1.0, cplx:0.70, sym:7, trail:0.45,
+    fx:{satBase:1.2,satGain:1.2,chromaGain:1.8,hueRate:0.05,pulse:0.15,pulseRate:4},
+    arc:{dur:200,up:0.25,plat:0.4,comeupMode:2},
+    sig:'4-Hydroxy-diisopropyltryptamine; the isopropyl groups provide a unique visual signature.',
+    safe:SAFE_GENERIC+ ' The isopropyl analog of 4-HO-DMT.',
+    refs:['TiHKAL · 4-HO-DIPT', 'Shulgin entry'] },
+  { id:'4-ho-dmt', name:'4-HO-DMT', glyph:'🟩', klass:'tryptamine · 4-hydroxy-dimethyl', duration:'4–6 h',
+    mode:0, palette:0, dose:0.50, speed:1.0, cplx:0.65, sym:7, trail:0.45,
+    fx:{satBase:1.1,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:180,up:0.30,plat:0.4,comeupMode:2},
+    sig:'The \u2018four-hoxy\u2019 molecule; classic psychedelic with smooth visuals and clear-headed experience.',
+    safe:SAFE_GENERIC,
+    refs:['TiHKAL · 4-HO-DMT', 'Hofmann (1959)'] },
+  { id:'5-ho-dmt', name:'5-HO-DMT', glyph:'🟥', klass:'tryptamine · 5-hydroxy-dimethyl', duration:'4–6 h',
+    mode:0, palette:0, dose:0.50, speed:1.0, cplx:0.65, sym:7, trail:0.45,
+    fx:{satBase:1.1,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:180,up:0.30,plat:0.4,comeupMode:2},
+    sig:'5-Hydroxy-DMT; positional isomer of 4-HO-DMT; reported differences in quality and visuals.',
+    safe:SAFE_GENERIC,
+    refs:['TiHKAL · 5-HO-DMT', 'Hofmann (1960s)'] },
+  { id:'4-ho-dpt', name:'4-HO-DPT', glyph:'🟫', klass:'tryptamine · 4-hydroxy-dipropyl', duration:'5–7 h',
+    mode:0, palette:0, dose:0.50, speed:0.8, cplx:0.70, sym:7, trail:0.50,
+    fx:{satBase:1.1,satGain:1.0,chromaGain:1.5,hueRate:0.04,grainBase:0.02,pulse:0.12,pulseRate:3},
+    arc:{dur:200,up:0.25,plat:0.4,comeupMode:2},
+    sig:'4-Hydroxy-dipropyltryptamine; the propyl chain provides distinct visual geometry.',
+    safe:SAFE_GENERIC+ ' Propyl chain provides unique visual fingerprint.',
+    refs:['TiHKAL · 4-HO-DPT'] },
+  { id:'4-ho-met', name:'4-HO-MET', glyph:'🟨', klass:'tryptamine · 4-hydroxy-methyl-ethyl', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.7, cplx:0.65, sym:7, trail:0.50,
+    fx:{satBase:1.05,satGain:0.8,chromaGain:1.3,hueRate:0.03,grainBase:0.02},
+    arc:{dur:240,up:0.30,plat:0.45,comeupMode:2},
+    sig:'4-Hydroxy-N-ethyltryptamine; ethyl substitution provides different quality than methyl.',
+    safe:SAFE_GENERIC+ ' 4-HO-EMT is a known research chemical.',
+    refs:['TiHKAL · 4-HO-MET', 'PsychonautWiki'] },
+  { id:'4-ho-mipt', name:'4-HO-MIPT', glyph:'🟦', klass:'tryptamine · 4-hydroxy-isopropyl', duration:'4–6 h',
+    mode:0, palette:0, dose:0.50, speed:1.0, cplx:0.65, sym:7, trail:0.45,
+    fx:{satBase:1.1,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:180,up:0.30,plat:0.4,comeupMode:2},
+    sig:'4-Hydroxy-isopropyltryptamine; the isopropyl group provides smooth visuals with less body load.',
+    safe:SAFE_GENERIC+ ' 4-HO-MIPT is often described as gentle and friendly.',
+    refs:['TiHKAL · 4-HO-MIPT', 'Shulgin entry'] },
+  { id:'4-ho-mpt', name:'4-HO-MPT', glyph:'🟫', klass:'tryptamine · 4-hydroxy-methylpropyl', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.7, cplx:0.65, sym:7, trail:0.50,
+    fx:{satBase:1.05,satGain:0.8,chromaGain:1.3,hueRate:0.03,grainBase:0.02},
+    arc:{dur:240,up:0.30,plat:0.45,comeupMode:2},
+    sig:'4-Hydroxy-n-propyltryptamine; the propyl chain provides a unique visual fingerprint.',
+    safe:SAFE_GENERIC+ ' N-alkyl chain homologs create a series of related compounds.',
+    refs:['TiHKAL · 4-HO-MPT'] },
+  { id:'4-ho-pyr-t', name:'4-HO-pyr-T', glyph:'🟥', klass:'tryptamine · 4-hydroxy-tetramethylene', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.7, cplx:0.65, sym:7, trail:0.50,
+    fx:{satBase:1.05,satGain:0.8,chromaGain:1.3,hueRate:0.03,grainBase:0.02},
+    arc:{dur:240,up:0.30,plat:0.45,comeupMode:2},
+    sig:'4-Hydroxy-tetramethylenetryptamine; the tetra-methylene chain provides a unique visual signature.',
+    safe:SAFE_GENERIC+ ' The tetra-methylene (butylene) chain is a distinct structural class.',
+    refs:['TiHKAL · 4-HO-pyr-T'] },
+  { id:'ibogaine', name:'Ibogaine', glyph:'🌿', klass:'iboga · oneirogen', duration:'24–36 h',
+    mode:4, palette:7, dose:0.30, speed:0.30, cplx:0.40, sym:6, trail:0.60,
+    fx:{satBase:0.85,satGain:0.4,hueRate:0.02,voidness:0.28,feedGain:0.62,grainBase:0.03},
+    arc:{dur:420,up:0.35,plat:0.45,comeupMode:1},
+    sig:'An oneirogen: induces a long, dark, waking-dream \u2018panoramic life-review\u2019 \u2014 more autobiographical movie than abstract geometry. Evoked as a slow, deep, nocturnal flow. The Bwiti sacrament.',
+    safe:SAFE_GENERIC+ ' Real cardiac (QT-prolongation) risk \u2014 genuinely dangerous; used under medical supervision.',
+    refs:['TiHKAL · Ibogaine', 'Alper (2001)'] },
+  { id:'lsd', name:'LSD', glyph:'⚡', klass:'tryptamide · lysergamide', duration:'6–10 h',
+    mode:0, palette:0, dose:0.50, speed:1.2, cplx:0.70, sym:7, trail:0.50,
+    fx:{satBase:1.15,satGain:1.2,chromaGain:2.0,hueRate:0.03,grainBase:0.015,pulse:0.1,pulseRate:5},
+    arc:{dur:300,up:0.30,plat:0.5,comeupMode:2},
+    sig:'The original classic psychedelic; visual geometry, enhanced colours, and \u2018lattice\u2019 phenomena at high doses. A BLOCKER of default mode network function.',
+    safe:SAFE_GENERIC+ ' One of the most studied psychedelics; risk profile low when used responsibly.',
+    refs:['TiHKAL · LSD', 'Hofmann (1943)', 'Nichols (2016)'] },
+  { id:'mbt', name:'MBT', glyph:'💊', klass:'tryptamine · butyl-T', duration:'6–10 h',
+    mode:0, palette:0, dose:0.55, speed:0.5, cplx:0.50, sym:6, trail:0.60,
+    fx:{satBase:1.0,satGain:0.7,hueRate:0.02,grainBase:0.02},
+    arc:{dur:300,up:0.35,plat:0.5,comeupMode:1},
+    sig:'N-Butyltryptamine; butyl chain provides extended duration and distinct visual effects.',
+    safe:SAFE_GENERIC+ ' N-alkyltryptamines have long duration profiles.',
+    refs:['TiHKAL · MBT', 'Shulgin entry'] },
+  { id:'mdo-dipt', name:'4,5-MDO-DIPT', glyph:'🜂', klass:'tryptamine · methylenedioxy-DIPT', duration:'6–8 h',
+    mode:2, palette:1, dose:0.55, speed:0.7, cplx:0.65, sym:7, trail:0.55,
+    fx:{satBase:1.15,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:250,up:0.30,plat:0.45,comeupMode:2},
+    sig:'Methylenedioxy-Diisopropyltryptamine; the methylenedioxy group on the trytamine ring provides unique visual effects.',
+    safe:SAFE_GENERIC+ ' Methylenedioxy analogs often have smoother come-downs.',
+    refs:['TiHKAL · 4,5-MDO-DIPT', 'Shulgin entry'] },
+  { id:'mdo-dipt2', name:'5,6-MDO-DIPT', glyph:'🜂', klass:'tryptamine · dimethylenedioxy-DIPT', duration:'6–8 h',
+    mode:2, palette:1, dose:0.55, speed:0.7, cplx:0.65, sym:7, trail:0.55,
+    fx:{satBase:1.15,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:250,up:0.30,plat:0.45,comeupMode:2},
+    sig:'5,6-Methylenedioxy-Diisopropyltryptamine; the additional methylenedioxy group at positions 5,6 provides distinctive visual effects.',
+    safe:SAFE_GENERIC+ ' Additional methylenedioxy substitution modifies visual quality.',
+    refs:['TiHKAL · 5,6-MDO-DIPT', 'Shulgin entry'] },
+  { id:'mdo-dmt', name:'4,5-MDO-DMT', glyph:'🜁', klass:'tryptamine · methylenedioxy-DMT', duration:'6–8 h',
+    mode:2, palette:1, dose:0.55, speed:0.8, cplx:0.65, sym:7, trail:0.60,
+    fx:{satBase:1.15,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:250,up:0.30,plat:0.45,comeupMode:2},
+    sig:'Methylenedioxy-DMT; the methylenedioxy group on the trytamine ring provides unique visual effects and smoother quality.',
+    safe:SAFE_GENERIC+ ' Methylenedioxy substitution often reduces anxiety and increases warmth.',
+    refs:['TiHKAL · 4,5-MDO-DMT', 'Shulgin entry'] },
+  { id:'mdo-dmt2', name:'5,6-MDO-DMT', glyph:'🜁', klass:'tryptamine · dimethylenedioxy-DMT', duration:'6–8 h',
+    mode:2, palette:1, dose:0.55, speed:0.8, cplx:0.65, sym:7, trail:0.60,
+    fx:{satBase:1.15,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:250,up:0.30,plat:0.45,comeupMode:2},
+    sig:'5,6-Methylenedioxy-DMT; the methylenedioxy group at positions 5,6 provides distinctive visual quality.',
+    safe:SAFE_GENERIC+ ' Methylenedioxy at different positions creates subtle qualitative differences.',
+    refs:['TiHKAL · 5,6-MDO-DMT', 'Shulgin entry'] },
+  { id:'mdo-mipt', name:'5,6-MDO-MIPT', glyph:'🜁', klass:'tryptamine · dimethylenedioxy-MIPT', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.7, cplx:0.65, sym:7, trail:0.60,
+    fx:{satBase:1.15,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:250,up:0.30,plat:0.45,comeupMode:2},
+    sig:'5,6-Methylenedioxy-MIPT; the methylenedioxy group provides both visual and emotional smoothing effects.',
+    safe:SAFE_GENERIC+ ' Combining methylenedioxy with isopropyl chain creates unique effect profile.',
+    refs:['TiHKAL · 5,6-MDO-MIPT', 'Shulgin entry'] },
+  { id:'2-me-det', name:'2-Me-DET', glyph:'🅰', klass:'tryptamine · 2-methyl-DET', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.8, cplx:0.65, sym:7, trail:0.50,
+    fx:{satBase:1.1,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:220,up:0.28,plat:0.45,comeupMode:2},
+    sig:'2-Methyl-Diethyltryptamine; the 2-methyl substitution provides a unique visual signature different from the 4-position.',
+    safe:SAFE_GENERIC+ ' 2-substituted tryptamines have different receptor binding profiles.',
+    refs:['TiHKAL · 2-Me-DET', 'Shulgin entry'] },
+  { id:'2-me-dmt', name:'2-Me-DMT', glyph:'🅰', klass:'tryptamine · 2-methyl-DMT', duration:'6–8 h',
+    mode:0, palette:0, dose:0.50, speed:0.8, cplx:0.65, sym:7, trail:0.50,
+    fx:{satBase:1.05,satGain:0.8,hueRate:0.03,grainBase:0.02},
+    arc:{dur:240,up:0.30,plat:0.45,comeupMode:0},
+    sig:'2-Methyl-DMT; the 2-methyl substitution provides a unique visual signature.',
+    safe:SAFE_GENERIC+ ' 2-methyltryptamines are less common than 4-substituted.',
+    refs:['TiHKAL · 2-Me-DMT', 'Shulgin entry'] },
+  { id:'melatonin', name:'Melatonin', glyph:'🌙', klass:'tryptamine · hormone', duration:'8–12 h (endogenous)',
+    mode:0, palette:0, dose:0.10, speed:0.3, cplx:0.20, sym:5, trail:0.30,
+    fx:{satBase:0.8,satGain:0.3,hueRate:0.01,grainBase:0.01},
+    arc:{dur:300,up:0.35,plat:0.5,comeupMode:0},
+    sig:'Endogenous hormone; in supplement form can produce mild lucid-dream state and sleep regulation.',
+    safe:SAFE_GENERIC+ ' Endogenous substance; supplement form is widely available.',
+    refs:['TiHKAL · Melatonin', 'Endogenous hormone'] },
+  { id:'5-meo-det', name:'5-MeO-DET', glyph:'🟪', klass:'tryptamine · 5-methoxy-Diethyl', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.8, cplx:0.65, sym:7, trail:0.50,
+    fx:{satBase:1.1,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:220,up:0.28,plat:0.45,comeupMode:2},
+    sig:'5-Methoxy-Diethyltryptamine; the methoxy group at position 5 provides a distinct quality between DET and 5-MeO-DMT.',
+    safe:SAFE_GENERIC+ ' 5-MeO-DET is often described as more visual than DMT but less intense than 5-MeO-DMT.',
+    refs:['TiHKAL · 5-MeO-DET', 'Shulgin entry'] },
+  { id:'5-meo-dipt', name:'5-MeO-DIPT', glyph:'🟦', klass:'tryptamine · 5-methoxy-Diisopropyl', duration:'4–6 h',
+    mode:0, palette:0, dose:0.50, speed:1.0, cplx:0.65, sym:7, trail:0.45,
+    fx:{satBase:1.1,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:180,up:0.30,plat:0.4,comeupMode:2},
+    sig:'5-Methoxy-Diisopropyltryptamine; the methoxy and isopropyl groups combine for a unique effect profile.',
+    safe:SAFE_GENERIC+ ' 5-MeO-DIPT is often described as having warm, visual effects.',
+    refs:['TiHKAL · 5-MeO-DIPT', 'Shulgin entry'] },
+  { id:'5-meo-dmt', name:'5-MeO-DMT', glyph:'🌬', klass:'tryptamine · 5-methoxy-DMT', duration:'15–40 min',
+    mode:5, palette:2, dose:0.98, speed:1.6, cplx:0.42, sym:6, trail:0.62,
+    fx:{satBase:0.7,satGain:0.4,chromaGain:1.4,hueRate:0.02,feedGain:0.78,voidness:0.5,zoom:0.02,pulse:0.18,pulseRate:6},
+    arc:{dur:60,up:0.06,plat:0.4,comeupMode:5},
+    sig:'The \u2018God molecule\u2019; rapid onset annihilating LIGHT \u2014 a rush toward an all-consuming white void and non-dual ego-dissolution. Form falls away into pure brightness rather than lattices; the quintessential entheogenic \u2018white-out\u2019, evoked as a desaturating rush into white.',
+    safe:SAFE_GENERIC+ ' Extremely potent \u2014 the prototypical ego-death entheogen.',
+    refs:['TiHKAL · 5-MeO-DMT', 'Uthaug et al. (2019)'] },
+  { id:'4-meo-mipt', name:'4-MeO-MIPT', glyph:'🟦', klass:'tryptamine · 4-methoxy-MIPT', duration:'4–6 h',
+    mode:0, palette:0, dose:0.45, speed:0.8, cplx:0.60, sym:6, trail:0.50,
+    fx:{satBase:1.0,satGain:0.7,chromaGain:0.8,hueRate:0.02,grainBase:0.02},
+    arc:{dur:180,up:0.30,plat:0.4,comeupMode:2},
+    sig:'4-Methoxy-Methylisopropyltryptamine; the methoxy group provides a smooth, friendly visual experience.',
+    safe:SAFE_GENERIC+ ' 4-MeO-MIPT is often described as gentle and friendly.',
+    refs:['TiHKAL · 4-MeO-MIPT', 'Shulgin entry'] },
+  { id:'5-meo-mipt', name:'5-MeO-MIPT', glyph:'🟫', klass:'tryptamine · 5-methoxy-MIPT', duration:'4–6 h',
+    mode:0, palette:0, dose:0.50, speed:1.0, cplx:0.65, sym:7, trail:0.55,
+    fx:{satBase:1.1,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:180,up:0.30,plat:0.4,comeupMode:2},
+    sig:'5-Methoxy-Methylisopropyltryptamine; the 5-methoxy substitution provides a unique visual signature.',
+    safe:SAFE_GENERIC+ ' 5-MeO-MIPT provides a unique middle ground between MIPT and 5-MeO-DMT.',
+    refs:['TiHKAL · 5-MeO-MIPT', 'Shulgin entry'] },
+  { id:'5,6-meo-mipt', name:'5,6-MeO-MIPT', glyph:'🜁', klass:'tryptamine · methylenedioxy-MIPT', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.7, cplx:0.65, sym:7, trail:0.60,
+    fx:{satBase:1.15,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:250,up:0.30,plat:0.45,comeupMode:2},
+    sig:'5,6-Methylenedioxy-MIPT; the methylenedioxy group provides both visual and emotional smoothing effects.',
+    safe:SAFE_GENERIC+ ' The methylenedioxy group on the ethyltryptamine chain creates a distinct effect profile.',
+    refs:['TiHKAL · 5,6-MDO-MIPT', 'Shulgin entry'] },
+  { id:'5-meo-nmt', name:'5-MeO-NMT', glyph:'🟦', klass:'tryptamine · 5-methoxy-N-methyl', duration:'6–10 h',
+    mode:0, palette:0, dose:0.55, speed:0.6, cplx:0.55, sym:6, trail:0.55,
+    fx:{satBase:1.0,satGain:0.7,hueRate:0.02,grainBase:0.02},
+    arc:{dur:300,up:0.35,plat:0.5,comeupMode:1},
+    sig:'5-Methoxy-N-Methyltryptamine; the methoxy group provides a unique visual quality.',
+    safe:SAFE_GENERIC+ ' 5-MeO-NMT is less common than 5-MeO-DMT but has dedicated following.',
+    refs:['TiHKAL · 5-MeO-NMT', 'Shulgin entry'] },
+  { id:'5-meo-pyr-t', name:'5-MeO-pyr-T', glyph:'🜁', klass:'tryptamine · 5-methoxy-tetramethylene', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.7, cplx:0.65, sym:7, trail:0.60,
+    fx:{satBase:1.15,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:250,up:0.30,plat:0.45,comeupMode:2},
+    sig:'5-Methoxy-tetramethylenetryptamine; the tetra-methylene chain provides a unique visual signature.',
+    safe:SAFE_GENERIC+ ' The tetra-methylene (butylene) chain is a distinct structural class.',
+    refs:['TiHKAL · 5-MeO-pyr-T', 'Shulgin entry'] },
+  { id:'6-meo-thh', name:'6-MeO-THH', glyph:'🌿', klass:'tetrahydrocannabinol · analog', duration:'4–6 h',
+    mode:5, palette:3, dose:0.50, speed:0.8, cplx:0.60, sym:6, trail:0.55,
+    fx:{satBase:0.9,satGain:0.5,chromaGain:0.8,hueRate:0.02,voidness:0.3,feedGain:0.5},
+    arc:{dur:120,up:0.20,plat:0.4,comeupMode:3},
+    sig:'6-Methoxy-1-methyl-1,2,3,4-tetrahydrocarboline; harman analog with mild psychoactive effects.',
+    safe:SAFE_GENERIC+ ' Beta-carboline analogs have MAOI activity.',
+    refs:['TiHKAL · 6-MeO-THH', 'Harman pharmacology'] },
+  { id:'5-meo-tmt', name:'5-MeO-TMT', glyph:'🜁', klass:'tryptamine · 5-methoxy-2,N,N-trimethyl', duration:'30–60 min',
+    mode:5, palette:3, dose:0.30, speed:1.8, cplx:0.30, sym:5, trail:0.50,
+    fx:{satBase:0.6,satGain:0.2,chromaGain:0.5,hueRate:0.01,voidness:0.7,feedGain:0.8,zoom:0.04,pulse:0.2,pulseRate:2},
+    arc:{dur:80,up:0.15,plat:0.4,comeupMode:4},
+    sig:'5-Methoxy-2,N,N-trimethyltryptamine; quaternary ammonium compound; rapid onset with distinctive effects.',
+    safe:SAFE_GENERIC+ ' Quaternary ammonium compounds have different safety profiles.',
+    refs:['TiHKAL · 5-MeO-TMT', 'Shulgin entry'] },
+  { id:'5-me-s-dmt', name:'5-MeS-DMT', glyph:'🟦', klass:'tryptamine · 5-methylthio-DMT', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.7, cplx:0.65, sym:7, trail:0.60,
+    fx:{satBase:1.0,satGain:0.7,chromaGain:0.8,hueRate:0.02,grainBase:0.02},
+    arc:{dur:240,up:0.30,plat:0.45,comeupMode:2},
+    sig:'5-Methylthio-DMT; the methylthio group provides a distinct sulfur-containing quality.',
+    safe:SAFE_GENERIC+ ' Sulfur-containing tryptamines have unique olfactory and visual properties.',
+    refs:['TiHKAL · 5-MeS-DMT', 'Shulgin entry'] },
+  { id:'mipt', name:'MIPT', glyph:'🟦', klass:'tryptamine · isopropyl-T', duration:'4–6 h',
+    mode:0, palette:0, dose:0.50, speed:1.0, cplx:0.65, sym:7, trail:0.55,
+    fx:{satBase:1.1,satGain:0.9,chromaGain:1.4,hueRate:0.03,grainBase:0.02},
+    arc:{dur:180,up:0.30,plat:0.4,comeupMode:2},
+    sig:'N-Isopropyltryptamine; the isopropyl group provides smooth visuals with less body load than homologs.',
+    safe:SAFE_GENERIC+ ' MIPT is often described as the \u2018friendly\u2019 tryptamine.',
+    refs:['TiHKAL · MIPT', 'Shulgin entry'] },
+  { id:'alpha-mt', name:'alpha-MT', glyph:'💊', klass:'tryptamine · alpha-methyl', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.5, cplx:0.50, sym:6, trail:0.60,
+    fx:{satBase:1.0,satGain:0.7,hueRate:0.02,grainBase:0.02},
+    arc:{dur:300,up:0.35,plat:0.5,comeupMode:1},
+    sig:'alpha-Methyltryptamine; the alpha-methyl group provides stimulant character and unique visuals.',
+    safe:SAFE_GENERIC+ ' alpha-MT has significant stimulant liability and restricted availability.',
+    refs:['TiHKAL · alpha-MT', 'Shulgin entry'] },
+  { id:'net', name:'NET', glyph:'💊', klass:'tryptamine · ethyl-T', duration:'6–10 h',
+    mode:0, palette:0, dose:0.55, speed:0.5, cplx:0.50, sym:6, trail:0.60,
+    fx:{satBase:1.0,satGain:0.7,hueRate:0.02,grainBase:0.02},
+    arc:{dur:300,up:0.35,plat:0.5,comeupMode:1},
+    sig:'N-Ethyltryptamine; the ethyl chain provides extended duration and distinct visual effects.',
+    safe:SAFE_GENERIC+ ' N-Ethyltryptamines have long duration profiles similar to MBT.',
+    refs:['TiHKAL · NET', 'Shulgin entry'] },
+  { id:'nmt', name:'NMT', glyph:'🟦', klass:'tryptamine · N-methyl', duration:'6–10 h',
+    mode:0, palette:0, dose:0.55, speed:0.5, cplx:0.50, sym:6, trail:0.60,
+    fx:{satBase:1.0,satGain:0.7,hueRate:0.02,grainBase:0.02},
+    arc:{dur:300,up:0.35,plat:0.5,comeupMode:1},
+    sig:'N-Methyltryptamine; the simplest N-alkyltryptamine; found endogenous in trace amounts.',
+    safe:SAFE_GENERIC+ ' Endogenous substance; supplement form is widely available.',
+    refs:['TiHKAL · NMT', 'Endogenous substance'] },
+  { id:'pro-lad', name:'PRO-LAD', glyph:'🅰', klass:'tryptamide · propyl-LSD', duration:'6–10 h',
+    mode:0, palette:0, dose:0.55, speed:1.0, cplx:0.70, sym:7, trail:0.50,
+    fx:{satBase:1.15,satGain:1.2,chromaGain:2.0,hueRate:0.03,grainBase:0.015,pulse:0.1,pulseRate:5},
+    arc:{dur:300,up:0.30,plat:0.5,comeupMode:2},
+    sig:'Propyl analog of LSD; often described as slightly more visual and shorter duration than LSD.',
+    safe:SAFE_GENERIC+ ' Propyl analog; limited human data but believed similar to LSD.',
+    refs:['TiHKAL · PRO-LAD', 'Analog of LSD'] },
+  { id:'pyr-t', name:'pyr-T', glyph:'🜁', klass:'tryptamine · tetramethylene-T', duration:'6–8 h',
+    mode:0, palette:0, dose:0.55, speed:0.7, cplx:0.65, sym:7, trail:0.55,
+    fx:{satBase:1.05,satGain:0.8,chromaGain:1.3,hueRate:0.03,grainBase:0.02},
+    arc:{dur:240,up:0.30,plat:0.45,comeupMode:2},
+    sig:'Tetramethylenetryptamine; the tetra-methylene chain provides a unique visual signature.',
+    safe:SAFE_GENERIC+ ' The tetra-methylene (butylene) chain is a distinct structural class.',
+    refs:['TiHKAL · pyr-T', 'Shulgin entry'] },
+  { id:'tryptamine', name:'Tryptamine', glyph:'🧪', klass:'tryptamine · parent compound', duration:'2–4 h',
+    mode:0, palette:0, dose:0.30, speed:1.5, cplx:0.40, sym:5, trail:0.35,
+    fx:{satBase:0.9,satGain:0.5,hueRate:0.02,grainBase:0.01},
+    arc:{dur:120,up:0.30,plat:0.4,comeupMode:0},
+    sig:'The parent compound of all tryptamines; minimal effects at low doses, becomes psychedelic at higher doses.',
+    safe:SAFE_GENERIC+ ' Endogenous compound; found in brain and foods.',
+    refs:['TiHKAL · Tryptamine', 'Endogenous compound'] },
+  { id:'tetrahydroharmine', name:'Tetrahydroharmine', glyph:'🕯', klass:'β-carboline ·harmala', duration:'4–6 h',
+    mode:2, palette:2, dose:0.40, speed:0.5, cplx:0.40, sym:5, trail:0.45,
+    fx:{satBase:0.9,satGain:0.5,hueRate:0.01,voidness:0.3,feedGain:0.5},
+    arc:{dur:180,up:0.30,plat:0.4,comeupMode:2},
+    sig:'7-Methoxy-1-methyl-1,2,3,4-tetrahydro-carboline; harmala alkaloid with smooth geometry and mild closed-eye visuals.',
+    safe:SAFE_GENERIC+ ' MAOI activity; found in ayahuasca.',
+    refs:['TiHKAL · Tetrahydroharmine', 'Harmala alkaloid'] },
 ];
 
 /* ---------- state ---------- */
@@ -2568,7 +2977,7 @@ function autoJourney(dt){
   setDose(0.48 + 0.30*Math.sin(S.time*0.05*ch) + (S.audio.on?S.audio.bass*0.20:0));
   setSliderVal('cplx','cplxV',0.5+0.4*Math.sin(S.time*0.037*ch+1.0),2);
   S.sym=4+Math.round(8*(0.5+0.5*Math.sin(S.time*0.02*ch)));
-  document.getElementById('sym').value=S.sym; document.getElementById('symV').textContent=S.sym;
+  document.getElementById('sym').value=S.sym; document.getElementById('symV').textContent=S.sym; setHudVar('sym',String(S.sym));
   const beatHit = S.audio.on && S.audio.beat>0.8;
   if(jT>jNext || (beatHit && jT>7.0)){ jT=0; jNext=(14+Math.random()*10)/ch;
     if(Math.random()<0.7) setMode(Math.floor(Math.random()*MODES.length), true);
@@ -2617,11 +3026,17 @@ function setMode(i,silent){
 }
 function setPalette(i){ S.palette=i; document.querySelectorAll('#palettes .pill').forEach((e,idx)=>e.classList.toggle('active',idx===i)); }
 function setPlanform(i){ S.planform=i; document.querySelectorAll('#planforms .pill').forEach((e,idx)=>e.classList.toggle('active',idx===i)); if(S.mode!==0) setMode(0); }
-function setDose(v){ S.dose=clamp01(v); document.getElementById('dose').value=S.dose; document.getElementById('doseV').textContent=S.dose.toFixed(2); }
-function setAsc(v){ S.asc=clamp01(v); const el=document.getElementById('asc'); if(el) el.value=S.asc; document.getElementById('ascV').textContent=S.asc.toFixed(2); }
+function setDose(v){ S.dose=clamp01(v); document.getElementById('dose').value=S.dose; document.getElementById('doseV').textContent=S.dose.toFixed(2); setHudVar('dose',S.dose.toFixed(2)); }
+function setAsc(v){ S.asc=clamp01(v); const el=document.getElementById('asc'); if(el) el.value=S.asc; document.getElementById('ascV').textContent=S.asc.toFixed(2); setHudVar('asc',S.asc.toFixed(2)); }
 function clamp01(v){ return Math.max(0,Math.min(1,v)); }
+/* SOTA ternary binding: numeric text <-> registered @property custom property.
+   The `<number>` syntax lets CSS transition/animate it; non-numeric text is
+   ignored here (the element textContent already carries it). */
+function setHudVar(key, txt){ const n=parseFloat(txt); if(Number.isFinite(n)) document.documentElement.style.setProperty('--'+key, String(n)); return txt; }
 function setSliderVal(id,vid,v,dec){ S[id]=v; const el=document.getElementById(id); if(el) el.value=v;
-  const lab=document.getElementById(vid); if(lab) lab.textContent = dec===0 ? String(v|0) : (+v).toFixed(dec); }
+  const txt = dec===0 ? String(v|0) : (+v).toFixed(dec);
+  const lab=document.getElementById(vid); if(lab) lab.textContent = txt;
+  setHudVar(id, txt); }
 
 /* substance emulation */
 function buildSubstanceUI(){
@@ -2668,7 +3083,7 @@ function advanceTrip(dt){
 }
 
 function bindSlider(id,vid,key,fmt){ const el=document.getElementById(id);
-  el.addEventListener('input',()=>{ const v=parseFloat(el.value); S[key]=v; document.getElementById(vid).textContent=fmt(v); }); }
+  el.addEventListener('input',()=>{ const v=parseFloat(el.value); S[key]=v; const txt=fmt(v); document.getElementById(vid).textContent=txt; setHudVar(key,txt); }); }
 bindSlider('dose','doseV','dose',v=>v.toFixed(2));
 bindSlider('speed','speedV','speed',v=>v.toFixed(2));
 bindSlider('cplx','cplxV','cplx',v=>v.toFixed(2));
@@ -2678,7 +3093,7 @@ bindSlider('fhz','fhzV','fhz',v=>v.toFixed(0));
 bindSlider('tone','toneV','tone',v=>v.toFixed(2));
 bindSlider('wallScale','wallScaleV','wallScale',v=>v.toFixed(1));
 document.getElementById('asc').addEventListener('input',e=>setAsc(parseFloat(e.target.value)));
-document.getElementById('chaos').addEventListener('input',e=>{ S.chaos=parseFloat(e.target.value); document.getElementById('chaosV').textContent=S.chaos.toFixed(2); });
+document.getElementById('chaos').addEventListener('input',e=>{ S.chaos=parseFloat(e.target.value); document.getElementById('chaosV').textContent=S.chaos.toFixed(2); setHudVar('chaos',S.chaos.toFixed(2)); });
 
 function bindToggle(id,key,onChange){ const el=document.getElementById(id);
   el.onclick=()=>{ S[key]=!S[key]; el.classList.toggle('on',S[key]); onChange&&onChange(S[key]); }; }
@@ -2698,7 +3113,7 @@ bindToggle('tgChoreo','choreo',v=>flashHint(v?'✦ choreography — beat blooms 
 document.getElementById('tgEntrain').onclick=()=>{ const el=document.getElementById('tgEntrain');
   if(S.entrain){ stopEntrain(); el.classList.remove('on'); flashHint('entrainment drone off'); }
   else { startEntrain(); el.classList.add('on'); flashHint('◉ entrainment drone — '+(S.fhz|0)+' Hz · isochronic + binaural (headphones deepen it)'); } };
-document.getElementById('aevol').addEventListener('input',e=>{ S.entrainVol=parseFloat(e.target.value); document.getElementById('aevolV').textContent=S.entrainVol.toFixed(2); });
+document.getElementById('aevol').addEventListener('input',e=>{ S.entrainVol=parseFloat(e.target.value); document.getElementById('aevolV').textContent=S.entrainVol.toFixed(2); setHudVar('aevol',S.entrainVol.toFixed(2)); });
 
 document.getElementById('btnReset').onclick=()=>{ S.reseed=2; flashHint('↺ field reseeded'); };
 document.getElementById('btnFull').onclick=toggleFull;
@@ -3020,7 +3435,7 @@ function updateAudio(dt){
   if(AUDIO.iois.length>=4){ const s=[...AUDIO.iois].sort((x,y)=>x-y); const med=s[s.length>>1]; if(med>0.25&&med<1.1) a.bpm=Math.round(60/med); }
   if(a.tempoLock && a.bpm>0){ const bh=a.bpm/60, k=Math.max(1,Math.round(10/bh)), tg=Math.min(16,Math.max(6,bh*k));
     S.fhz=approachTau(S.fhz,tg,1.2,dt); const fl=document.getElementById('fhz'); if(fl) fl.value=S.fhz;
-    document.getElementById('fhzV').textContent=S.fhz.toFixed(0); document.getElementById('tempoTxt').textContent='⟳ tempo · '+a.bpm+' bpm'; }
+    document.getElementById('fhzV').textContent=S.fhz.toFixed(0); setHudVar('fhz',S.fhz.toFixed(0)); document.getElementById('tempoTxt').textContent='⟳ tempo · '+a.bpm+' bpm'; }
   // spectrum meter
   // grid-locked beat phase (predictive sync) — pulses exactly on the BPM grid, re-aligned by each kick
   if(a.bpm>0){ AUDIO.beatPhase=((AUDIO.beatPhase||0)+dt/(60/a.bpm))%1; a.phase=AUDIO.beatPhase; a.pulseSync=Math.pow(1.0-AUDIO.beatPhase,3.0); }
