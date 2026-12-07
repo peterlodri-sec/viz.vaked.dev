@@ -22,7 +22,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const DEBUG = process.argv.includes('--debug');
 const MINIFIER = '@minify-html/node@0.18.1';
 const SHA = (process.env.GITHUB_SHA || 'local').slice(0, 7);
-const VERSION = `2.42.8+${SHA}`;
+const VERSION = `2.43.0+${SHA}`;
 
 /* ── per-site policy ──────────────────────────────────────────────────────── */
 const SITES = [

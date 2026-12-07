@@ -506,22 +506,30 @@
    No float anywhere in the module; u32 returns arrive signed in JS → >>>0. */
 const WKS_B64 = "__WASM_B64__";
 let WKS = null;
+let wasmSelftest = false;
 async function bootKernel(){
   if (!WKS_B64 || WKS_B64.length < 32 || typeof WebAssembly !== "object") return false;
   try {
     const bin = Uint8Array.from(atob(WKS_B64), c => c.charCodeAt(0));
+    // Hygiene: validate the wasm module before instantiation
+    const valid = await WebAssembly.validate(bin);
+    if (!valid) return false;
     const { instance } = await WebAssembly.instantiate(bin, {});
     WKS = instance.exports;
+    // Run a small self‑test so a bad module is caught early
+    let gcdOk=WKS.gcd_u32(432,963)===9,pqOk=WKS.pq_cmp(432,963,9,19)===-1,nandOk=WKS.ternary_nand(1,1)===-1;
+    wasmSelftest = gcdOk && pqOk && nandOk;
+    if(!wasmSelftest){ WKS = null; return false; }
     document.documentElement.dataset.wasm = "1";
     return true;
   } catch (e) { WKS = null; return false; }
 }
 
+/* ---------- modes ---------- */
 const canvas = document.getElementById('gl');
 const gl = canvas.getContext('webgl2', {antialias:false, preserveDrawingBuffer:true, alpha:false});
 if(!gl){ document.getElementById('fatal').style.display='grid'; throw new Error('no webgl2'); }
 
-/* ---------- modes ---------- */
 const MODES = [
   { id:'form', name:'FORM CONSTANTS', sub:'Klüver · Bressloff–Cowan',
     title:'Klüver Form Constants', tag:'inverse retino-cortical map of cortical plane waves',
@@ -3326,9 +3334,9 @@ function updateMathHUD(){
     const g = WKS.gcd_u32(432, 963);
     const q = WKS.pq_cmp(432, 963, 9, 19);
     const seal = WKS.spqt5(1, 0, -1, 1, 0);
-    const ph = WKS.wave_phase(Math.floor(S.time * 432) | 0, 432, 44100) >>> 0;
+    const ph = WKS.wave_phase(Math.floor(S.time * 432) | 0, 432, 44100);
     const nand = WKS.ternary_nand(1, 1);
-    L.push(`<span class="hot">⚙ wasm · gcd(432,963)=${g} · pq(432/963 ${q<0?'<':q>0?'>':'='} 9/19)=${q} · spqt=${seal} · NAND(+1,+1)=${nand} · φ432=0x${ph.toString(16).padStart(8,'0')}</span>`);
+    L.push(`<span class="hot">⚙ wasm · selftest=${wasmSelftest?'ok':'fail'} · gcd(432,963)=${g} · pq(432/963 ${q<0?'<':q>0?'>':'='} 9/19)=${q} · spqt=${seal} · NAND(+1,+1)=${nand} · φ432=0x${ph.toString(16).padStart(8,'0')}</span>`);
   }
   L.push(`<span class="fps">${S._fps|0} fps · ${MODES.length} states · OKLab${WKS?' · wasm✓':''}</span>`);
   document.getElementById('mathHUD').innerHTML=L.join('<br>');
