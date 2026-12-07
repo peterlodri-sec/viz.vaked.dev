@@ -2104,9 +2104,9 @@ void main(){
   vec2 uv=vUv; vec3 col;
   float ca=uChroma*0.006; vec2 d=uv-0.5;
   col.r=sceneAt(uv+d*ca).r; col.g=sceneAt(uv).g; col.b=sceneAt(uv-d*ca).b;   // base (crossfades during a transition)
-  vec3 g=vec3(0.0); float w=0.0;                               // cheap glow
-  for(int i=-2;i<=2;i++)for(int j=-2;j<=2;j++){ float wt=1.0/(1.0+float(i*i+j*j));
-    g+=texture(uScene,uv+vec2(float(i),float(j))*2.0/uRes).rgb*wt; w+=wt; }
+  vec3 g=vec3(0.0); float w=0.0;                               // cheap glow (3x3 — 9 taps, same footprint as the old 5x5)
+  for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){ float wt=1.0/(1.0+float(i*i+j*j));
+    g+=texture(uScene,uv+vec2(float(i),float(j))*2.5/uRes).rgb*wt; w+=wt; }
   col+=max(g/w-0.4,0.0)*(uMode==14?0.12:0.5);            // bloom (toned down for the crisp vectorscope)
   vec3 lab=lin2oklab(max(col,0.0)); lab.yz*=uSat*(1.0+uAudio.y*0.4+uAsc*0.5); col=oklab2lin(lab); // perceptual saturation (bass→sat, ascension→vivid)
   col=hueShift(col, uHueShift + uCentroid*uAudioAmt*1.0); // brighter/higher music → hue drifts
@@ -2272,14 +2272,55 @@ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
 gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
 let sceneA, sceneB, transTex, sceneW=2, sceneH=2;
-function allocScene(w,h){ sceneW=w; sceneH=h; sceneA=makeTarget(w,h); sceneB=makeTarget(w,h); transTex=makeTarget(w,h); }
+function freeTarget(t){ if(!t) return; gl.deleteFramebuffer(t.fbo); gl.deleteTexture(t.tex); }
+function allocScene(w,h){
+  freeTarget(sceneA); freeTarget(sceneB); freeTarget(transTex);
+  sceneW=w; sceneH=h; sceneA=makeTarget(w,h); sceneB=makeTarget(w,h); transTex=makeTarget(w,h);
+  gl.clearColor(0,0,0,1);                      // fresh targets hold undefined data — blank them
+  for(const t of [sceneA,sceneB,transTex]){ gl.bindFramebuffer(gl.FRAMEBUFFER,t.fbo); gl.clear(gl.COLOR_BUFFER_BIT); }
+  gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+}
 
+/* Adaptive quality. Both passes are fragment-bound, so the only cheap lever is how
+   many fragments we ask for: the present pass runs at canvas backing-store size, the
+   compose pass at SCENE_SCALE of that (the present pass upsamples it). The controller
+   steers the effective DPR against a frame-time band referenced to the display's own
+   vsync period, so every machine settles at whatever ceiling its GPU can hold. */
+const SCENE_SCALE = 0.75;
+const Q = { scale: 1, min: 1/60, ema: 0, t: 0 };
+function qualityFloor(){ return Math.min(1, 0.7/(Math.min(window.devicePixelRatio||1, 2))); }  // never below 0.7 device-px per CSS px
+function initialScale(){
+  const dpr = Math.min(window.devicePixelRatio||1, 2);
+  const px  = Math.max(1, innerWidth*innerHeight*dpr*dpr);
+  return Math.max(qualityFloor(), Math.min(1, Math.sqrt(2.6e6/px)));   // start at a ~2.6 Mpx budget
+}
+Q.scale = initialScale();
+function setQuality(s){
+  s = Math.max(qualityFloor(), Math.min(1, s));
+  if(Math.abs(s-Q.scale) < 0.01) return false;
+  Q.scale = s; resize(); return true;
+}
+function adaptQ(dt){
+  if(document.visibilityState!=='visible' || dt>=0.095) return;
+  if(S.time < 1.5){ Q.ema = 0; Q.t = 0; return; }   // shader-compile warmup must not trigger a downscale
+  if(dt>0.003 && dt<Q.min) Q.min = dt;          // learns the true refresh period (60/120 Hz)
+  Q.ema = Q.ema ? Q.ema*0.92 + dt*0.08 : dt;
+  if((Q.t += dt) < 0.5) return; Q.t = 0;
+  const tgt = Math.max(Q.min, 1/60);            // never chase better than 60fps, whatever the display does
+  if(Q.ema > tgt*1.45){ if(setQuality(Q.scale*0.78)) Q.ema = Q.min; }          // >~1.5x budget: give up pixels
+  else if(Q.ema < tgt*1.12 && Q.scale < 1){ if(setQuality(Q.scale*1.06)) Q.ema = Q.min; }  // near budget: reclaim them
+}
+
+let lastCW=0, lastCH=0;
 function resize(){
-  const DPR=Math.min(window.devicePixelRatio||1, 2);
-  const w=Math.floor(innerWidth*DPR), h=Math.floor(innerHeight*DPR);
-  canvas.width=w; canvas.height=h; canvas.style.width=innerWidth+'px'; canvas.style.height=innerHeight+'px';
-  allocScene(Math.max(2,w), Math.max(2,h));
-  S.reseed=2;
+  const DPR=Math.min(window.devicePixelRatio||1, 2) * Q.scale;
+  const w=Math.max(2,Math.floor(innerWidth*DPR)), h=Math.max(2,Math.floor(innerHeight*DPR));
+  const buf = (w!==canvas.width || h!==canvas.height);
+  if(buf){ canvas.width=w; canvas.height=h; }
+  canvas.style.width=innerWidth+'px'; canvas.style.height=innerHeight+'px';
+  const sw=Math.max(2,Math.round(w*SCENE_SCALE)), sh=Math.max(2,Math.round(h*SCENE_SCALE));
+  if(buf || sw!==sceneW || sh!==sceneH) allocScene(sw,sh);
+  if(innerWidth!==lastCW || innerHeight!==lastCH){ lastCW=innerWidth; lastCH=innerHeight; S.reseed=2; }
 }
 addEventListener('resize',resize); resize();
 
@@ -2327,6 +2368,7 @@ function frame(){
   S.time += dt;
   if(S.transEnv>0) S.transEnv=Math.max(0, S.transEnv - dt/0.7);   // ~0.7s scene transition
   S._fps = S._fps*0.92 + (1/Math.max(dt,1e-3))*0.08;
+  adaptQ(dt);
   if(S.trip) advanceTrip(dt); else if(S.journey) autoJourney(dt);
   updateAudio(dt);
   if(S.entrain && AUDIO.entrain){ const E=AUDIO.entrain, ct=AUDIO.ctx.currentTime;  // keep the drone locked to flicker rate
