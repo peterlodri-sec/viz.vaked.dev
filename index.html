@@ -1,9 +1,72 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>ENTHEA · altered-states visual synthesizer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ENTHEA — Altered-State Visual Synthesizer · viz.vaked.dev</title>
+<meta name="description" content="ENTHEA is a real-time psychedelic visual synthesizer: 29 live WebGL2 states (Klüver form constants, Turing flux, Gray–Scott, Mandelbox, Chladni cymatics) driven by audio, cursor and ESP32 Triad telemetry at 432 · 528 · 852 · 963 Hz. Zero assets, runs entirely in your browser." />
+<meta name="application-name" content="ENTHEA" />
+<meta name="application-version" content="2.42.8" />
+<meta name="author" content="Péter Lódri" />
+<meta name="generator" content="stw-enthea-8b" />
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+<meta name="rating" content="general" />
+<meta name="theme-color" content="#05060a" />
+<meta name="color-scheme" content="dark" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta name="format-detection" content="telephone=no, date=no, address=no" />
+<meta name="category" content="entertainment" />
+<meta name="keywords" content="psychedelic visualizer, WebGL2, generative art, ENTHEA, Klüver form constants, Turing patterns, Gray-Scott, Mandelbox, Chladni, cymatics, audio reactive, oscilloscope, ESP32, 432Hz, 528Hz, 852Hz, 963Hz" />
+<!-- app / PWA preview APIs -->
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="ENTHEA" />
+<meta name="apple-touch-fullscreen" content="yes" />
+<!-- Open Graph (Facebook, LinkedIn, Discord, WhatsApp, Slack) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="viz.vaked.dev" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:title" content="ENTHEA — Altered-State Visual Synthesizer" />
+<meta property="og:description" content="29 live WebGL2 states — Klüver form constants, Turing flux, Gray–Scott, Mandelbox, Chladni cymatics — driven by audio, cursor and the ESP32 Triad at 432 · 528 · 852 · 963 Hz." />
+<meta property="og:url" content="https://viz.vaked.dev/" />
+<meta property="og:image" content="https://viz.vaked.dev/og-image.png" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="ENTHEA wordmark over a violet starfield with the tagline the geometry of the substrate within" />
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ENTHEA — Altered-State Visual Synthesizer" />
+<meta name="twitter:description" content="29 live WebGL2 states driven by audio, cursor and ESP32 Triad telemetry. Zero assets, pure code." />
+<meta name="twitter:image" content="https://viz.vaked.dev/og-image.png" />
+<meta name="twitter:image:alt" content="ENTHEA wordmark over a violet starfield with the tagline the geometry of the substrate within" />
+<!-- identity + preconnects (the only two origins this page ever talks to) -->
+<link rel="canonical" href="https://viz.vaked.dev/" />
+<link rel="alternate" hreflang="en" href="https://viz.vaked.dev/" />
+<link rel="author" href="https://vaked.dev/" />
+<link rel="me" href="https://github.com/peterlodri-sec" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="apple-touch-icon.png" />
+<link rel="mask-icon" href="favicon.svg" color="#05060a" />
+<link rel="manifest" href="site.webmanifest" />
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt" />
+<link rel="preconnect" href="https://esp32.vaked.dev" crossorigin />
+<link rel="dns-prefetch" href="https://esp32.vaked.dev" />
+<link rel="preconnect" href="https://music.vaked.dev" crossorigin />
+<link rel="dns-prefetch" href="https://music.vaked.dev" />
+<!-- speculation rules: warm up the only sibling page -->
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"href_matches":"/voice*"},"eagerness":"moderate"}]}
+</script>
+<!-- GEO / AI-SEO: structured data (Google, Bing, ChatGPT, Perplexity, Claude) -->
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","@id":"https://viz.vaked.dev/#app","name":"ENTHEA","alternateName":["viz.vaked.dev","ENTHEA altered-state visual synthesizer"],"url":"https://viz.vaked.dev/","applicationCategory":"MultimediaApplication","operatingSystem":"Any","browserRequirements":"Requires WebGL2 and the Web Audio API","softwareVersion":"2.42.8","inLanguage":"en","isAccessibleForFree":true,"image":"https://viz.vaked.dev/og-image.png","screenshot":"https://viz.vaked.dev/og-image.png","datePublished":"2026-08-25","dateModified":"2026-12-06","license":"https://www.gnu.org/licenses/agpl-3.0.html","description":"Real-time psychedelic visual synthesizer with 29 WebGL2 states: Klüver form constants, Turing reaction-diffusion, Gray-Scott, Mandelbox raymarching, Chladni cymatics, hyperbolic tiling, PSL(2,Z) and more — driven by live audio, MIDI, Web Serial and ESP32 Triad telemetry.","keywords":"psychedelic visualizer, WebGL2, generative art, audio reactive, Klüver, Turing, Gray-Scott, Mandelbox, Chladni, oscilloscope, ESP32, 432Hz","featureList":["29 real-time WebGL2 states","audio-reactive synthesis with beat tracking","vector oscilloscope and spectrum HUD","WebMIDI CC mapping","Web Serial ESP32 Triad bridge","zero external assets, single HTML file"],"author":{"@type":"Person","name":"Péter Lódri","url":"https://vaked.dev/","sameAs":["https://github.com/peterlodri-sec"]},"publisher":{"@type":"Organization","name":"8b-is","url":"https://8b.is/"},"sameAs":["https://github.com/peterlodri-sec/viz.vaked.dev","https://codeberg.org/peterlodri-sec/viz.vaked.dev","https://git.8s.is/8b-is/stw-enthea-8b"]},
+{"@type":"WebSite","@id":"https://viz.vaked.dev/#site","url":"https://viz.vaked.dev/","name":"ENTHEA","inLanguage":"en","publisher":{"@id":"https://viz.vaked.dev/#app"}},
+{"@type":"Person","@id":"https://vaked.dev/#peter","name":"Péter Lódri","url":"https://vaked.dev/","jobTitle":"Architect of structural honesty","knowsAbout":["WebGL","Web Audio","balanced ternary","generative geometry"],"sameAs":["https://github.com/peterlodri-sec","https://git.8s.is/8b-is"]}
+]}
+</script>
 <style>
   :root{
     --bg:#05060a; --ink:#e7e2f7; --dim:#9a93b8; --line:rgba(170,150,255,.18);
@@ -132,6 +195,27 @@
     font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--ink);background:var(--bg)}
 
   /* ---- PRO: math HUD · scenes · midi ---- */
+  /* network / landing strip — cross-constellation doors, always reachable */
+  #net{position:fixed;top:16px;right:16px;z-index:9;display:flex;flex-direction:column;align-items:flex-end;gap:5px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.1em}
+  #net .net-l{font-size:7.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--dim);opacity:.55;margin-bottom:1px}
+  #net a{display:inline-flex;align-items:center;gap:7px;text-decoration:none;color:var(--dim);cursor:pointer;
+    background:var(--glass);border:1px solid var(--line);border-radius:999px;padding:4px 11px;
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    transition:color .18s ease,border-color .18s ease,transform .18s ease,background .18s ease}
+  #net a:hover,#net a:focus-visible{color:#fff;border-color:var(--accent);transform:translateX(-3px);
+    background:rgba(180,139,255,.16);outline:none}
+  #net a .dot{width:5px;height:5px;border-radius:50%;background:var(--accent2);box-shadow:0 0 8px var(--accent2);flex:0 0 auto}
+  #net a .arw{opacity:.45;font-size:8px}
+  #net a[data-tag="NEW"]::after{content:"NEW";font-size:6.5px;letter-spacing:.16em;font-weight:700;color:#05060a;
+    background:linear-gradient(90deg,var(--accent2),#62e6c9);border-radius:4px;padding:1.5px 4px}
+  body.immersive #net{opacity:0;pointer-events:none;transition:opacity .4s}
+  @media (max-width:640px){
+    #net{top:10px;right:10px;left:auto;flex-direction:row;flex-wrap:wrap;justify-content:flex-end;max-width:74vw;gap:4px}
+    #net .net-l{display:none}
+    #net a{font-size:8.5px;padding:3px 8px}
+  }
+  @media (prefers-contrast:more){ #net a{border-color:#fff} }
   #mathHUD{position:fixed;right:14px;bottom:46px;z-index:6;display:none;max-width:310px;
     font-family:var(--mono);font-size:9px;line-height:1.6;color:var(--dim);text-align:right;
     background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
@@ -209,6 +293,20 @@
   <div class="ph-x" id="phStop" title="end trip">✕</div>
 </div>
 
+<nav id="net" aria-label="8b-is network">
+  <span class="net-l">constellation</span>
+  <a href="https://enthea.vaked.dev/" data-tag="HOME" title="8b-enthea · landing"
+     rel="external noopener" referrerpolicy="strict-origin-when-cross-origin"><span class="dot"></span>8b-enthea<span class="arw">↗</span></a>
+  <a href="https://8b.is/documentation" data-tag="DOCS" title="8b-is documentation"
+     rel="external noopener" referrerpolicy="strict-origin-when-cross-origin"><span class="dot"></span>docs<span class="arw">↗</span></a>
+  <a href="https://8b.is/" data-tag="8B" title="the 8b.is constellation"
+     rel="external noopener" referrerpolicy="strict-origin-when-cross-origin"><span class="dot"></span>8b.is<span class="arw">↗</span></a>
+  <a href="https://ayeos.com/" data-tag="AYE" title="ayeOS"
+     rel="external noopener" referrerpolicy="strict-origin-when-cross-origin"><span class="dot"></span>ayeOS<span class="arw">↗</span></a>
+  <a href="https://g8t.is/" data-tag="NEW" title="g8t.is — the new forge / github"
+     rel="external noopener" referrerpolicy="strict-origin-when-cross-origin"><span class="dot"></span>g8t.is<span class="arw">↗</span></a>
+</nav>
+
 <button class="fab" id="infoBtn" title="the science (i)">𝒾</button>
 <button class="fab" id="burger" title="toggle panel (h)">☰</button>
 
@@ -238,7 +336,7 @@
     </div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px">
       <button class="tripbtn" id="btnTriadSerial" style="margin:0;padding:7px;font-size:8.5px">⚡ ESP32 WebSerial</button>
-      <a class="tripbtn" href="https://esp32.vaked.dev" target="_blank" rel="noopener" style="margin:0;padding:7px;font-size:8.5px;text-align:center;text-decoration:none;display:block">📡 esp32.vaked.dev</a>
+      <a class="tripbtn" href="https://esp32.vaked.dev" target="_blank" rel="noopener noreferrer external" referrerpolicy="strict-origin-when-cross-origin" style="margin:0;padding:7px;font-size:8.5px;text-align:center;text-decoration:none;display:block">📡 esp32.vaked.dev</a>
     </div>
     <div id="triadReadout" class="audstat live" style="margin-top:6px">ADA*432 · VAK/\528 · OMNoo852 · +1 963Hz · {&lt;3,&lt;3,&lt;3}+1</div>
   </div>
@@ -2646,6 +2744,10 @@ addEventListener('keydown',e=>{
 });
 
 let hintT;
+/* OWASP: every string that reaches innerHTML goes through esc() first —
+   device labels, BroadcastChannel text and TTS input are all untrusted. */
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function num(v,d){ const n=Number(v); return Number.isFinite(n)?n:d; }
 function flashHint(t){ const h=document.getElementById('hint'); h.innerHTML=t; h.style.opacity=1; clearTimeout(hintT);
   hintT=setTimeout(()=>{ h.innerHTML='<b>space</b> cycle · <b>T</b> trip · <b>K</b> flicker · <b>↑↓</b> dose · <b>J</b> journey · <b>B</b> breath · <b>H</b> hide · <b>𝒾</b> science'; },2800); }
 
@@ -3039,7 +3141,7 @@ addEventListener('drop',e=>{ e.preventDefault(); const f=e.dataTransfer&&e.dataT
 async function refreshDevices(){ try{ if(!navigator.mediaDevices||!navigator.mediaDevices.enumerateDevices) return;
   const ins=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='audioinput');
   const sel=document.getElementById('audioDev'); if(!sel) return;
-  sel.innerHTML='<option value="">— default input —</option>'+ins.map(d=>`<option value="${d.deviceId}">${(d.label||'audio input').replace(/[<>]/g,'')}</option>`).join('');
+  sel.innerHTML='<option value="">— default input —</option>'+ins.map(d=>`<option value="${esc(d.deviceId)}">${esc(d.label||'audio input')}</option>`).join('');
   if(S.audio.deviceId) sel.value=S.audio.deviceId;
   if(ins.some(d=>/blackhole|loopback|soundflower|aggregate|multi-output|vb-?cable/i.test(d.label||'')))
     document.getElementById('audioHelp').innerHTML='✓ loopback device found — select it above to capture all machine audio';
@@ -3246,7 +3348,7 @@ function playTriadFourHeartChord() {
 async function speakTriadEnthea(rawText) {
   const txt = (rawText || document.getElementById('triadTtsInput')?.value || '{<3,<3,<3}+1 · Three hearts plus one in resonance').trim();
   playTriadFourHeartChord();
-  flashHint('🗣️ {<3,<3,<3}+1 · ' + txt);
+  flashHint('🗣️ {<3,<3,<3}+1 · ' + esc(txt));
   if (TRIAD_VIZ.serialWriter) {
     try { await TRIAD_VIZ.serialWriter.write(new TextEncoder().encode(`SPEAK ${txt.slice(0,56)}\n`)); } catch (_) {}
   }
@@ -3288,9 +3390,10 @@ async function speakTriadEnthea(rawText) {
 }
 
 function applyTriadTelemetry(d) {
-  if (!d) return;
-  const coh = Number(d.coherence || d?.alexai?.coherence || d?.viz_enthea?.coherence || 0.96);
-  const ent = Number(d.entropy || d?.alexai?.entropy || d?.viz_enthea?.entropy || 0.42);
+  if (!d || typeof d !== 'object') return;
+  /* every telemetry number is coerced + clamped before it touches a slider */
+  const coh = Math.min(1, Math.max(0, num(d.coherence ?? d?.alexai?.coherence ?? d?.viz_enthea?.coherence, 0.96)));
+  const ent = Math.max(0, num(d.entropy ?? d?.alexai?.entropy ?? d?.viz_enthea?.entropy, 0.42));
   TRIAD_VIZ.coherence = coh;
   TRIAD_VIZ.entropy = ent;
   const ro = document.getElementById('triadReadout');
@@ -3323,14 +3426,16 @@ async function pollTriadBridge() {
       }
     }
   } catch (_) {}
-  for (const url of ['http://127.0.0.1:8088/api/triad.json', 'https://esp32.vaked.dev/api/triad.json']) {
+  /* CORS: same-origin edge proxy first (it adds ACAO and shields the ESP32),
+     localhost for dev, direct esp32 last. Content-type is checked so a
+     Cloudflare challenge page can never reach JSON.parse. */
+  for (const url of ['/api/triad.json', 'http://127.0.0.1:8088/api/triad.json', 'https://esp32.vaked.dev/api/triad.json']) {
     try {
-      const r = await fetch(url, { mode: 'cors' });
-      if (r.ok) {
-        const j = await r.json();
-        applyTriadTelemetry(j);
-        return;
-      }
+      const r = await fetch(url, { mode: 'cors', credentials: 'omit', headers: { Accept: 'application/json' } });
+      if (!r.ok) continue;
+      if (!(r.headers.get('content-type') || '').includes('json')) continue;
+      applyTriadTelemetry(await r.json());
+      return;
     } catch (_) {}
   }
 }
@@ -3395,8 +3500,10 @@ document.getElementById('btnTriadSerial')?.addEventListener('click', connectTria
 });
 if (TRIAD_VIZ.bus) {
   TRIAD_VIZ.bus.onmessage = (ev) => {
-    if (ev.data?.type === 'triad_viz_sync') applyTriadTelemetry(ev.data);
-    if (ev.data?.type === 'triad_tts' && ev.data?.text) flashHint('🗣️ ' + ev.data.text);
+    const d = ev.data;
+    if (!d || typeof d !== 'object') return;                 // shape gate
+    if (d.type === 'triad_viz_sync') applyTriadTelemetry(d);  // numbers clamped inside
+    if (d.type === 'triad_tts' && typeof d.text === 'string') flashHint('🗣️ ' + esc(d.text.slice(0, 90)));
   };
 }
 pollTriadBridge();

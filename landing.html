@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>8b-enthea — the landing · viz.vaked.dev × 8b.is</title>
+<meta name="description" content="8b-enthea is the landing surface of the ENTHEA altered-state visual synthesizer: 29 live WebGL2 states, p/q rational math, WASM kernels and the doors to 8b.is, ayeOS, g8t.is and the docs.">
+<meta name="application-name" content="8b-enthea">
+<meta name="application-version" content="2.42.8">
+<meta name="author" content="Péter Lódri">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="theme-color" content="#05060a">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="8b-enthea">
+<meta property="og:title" content="8b-enthea — the landing">
+<meta property="og:description" content="29 live WebGL2 states, p/q rational math, WASM kernels — and the doors to the rest of the constellation.">
+<meta property="og:url" content="https://enthea.vaked.dev/">
+<meta property="og:image" content="https://enthea.vaked.dev/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="8b-enthea — the landing">
+<meta name="twitter:description" content="29 live WebGL2 states, p/q rational math, WASM kernels — and the doors to the rest of the constellation.">
+<meta name="twitter:image" content="https://enthea.vaked.dev/og-image.png">
+<link rel="canonical" href="https://enthea.vaked.dev/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="alternate" type="text/plain" href="llms.txt" title="llms.txt">
+<link rel="preconnect" href="https://viz.vaked.dev" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"WebSite","name":"8b-enthea","url":"https://enthea.vaked.dev/","inLanguage":"en","description":"Landing surface of the ENTHEA altered-state visual synthesizer.","creator":{"@type":"Person","name":"Péter Lódri","url":"https://vaked.dev/"}},
+ {"@type":"WebApplication","name":"ENTHEA visual synthesizer","url":"https://viz.vaked.dev/","applicationCategory":"GraphicsApplication","operatingSystem":"Any","browserRequirements":"WebGL2","featureList":["29 WebGL2 states","p/q rational math","WASM kernel","audio reactive","ESP32 Triad telemetry"]}
+]}
+</script>
+<style>
+@layer base, components, utilities;
+
+/* ── CSS custom-property registration: typed, animatable, interpolatable ── */
+@property --spin { syntax: "<angle>";  inherits: false; initial-value: 0deg; }
+@property --pulse{ syntax: "<number>"; inherits: false; initial-value: 0; }
+@property --i   { syntax: "<integer>"; inherits: true;  initial-value: 0; }
+
+@layer base {
+  :root{
+    --bg:#05060a; --ink:#e8e4f2; --dim:rgba(180,160,240,.55);
+    --line:rgba(255,255,255,.09); --glass:rgba(10,9,20,.66);
+    --violet:#b48bff; --teal:#62e6c9; --amber:#ffcf7a;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace;
+    --sans:"SF Pro Display",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --step:clamp(1rem,.6rem + 1.6vw,1.5rem);
+    --ease:cubic-bezier(.2,.8,.2,1);
+    color-scheme:dark;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scrollbar-gutter:stable both-axes;text-size-adjust:100%;-webkit-text-size-adjust:100%}
+  body{
+    background:
+      radial-gradient(120% 70% at 50% -10%, color-mix(in oklab, var(--violet) 16%, transparent) 0%, transparent 60%),
+      var(--bg);
+    color:var(--ink); font-family:var(--mono); font-size:15px; line-height:1.6;
+    min-height:100dvh; overflow-x:hidden;
+    hanging-punctuation:first last;
+    font-variant-numeric:tabular-nums;
+  }
+  ::selection{background:color-mix(in oklab, var(--violet) 45%, transparent);color:#fff}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--teal);outline-offset:3px;border-radius:4px}
+  @media (prefers-reduced-transparency:reduce){ :root{--glass:#0b0a14} }
+}
+
+@layer components {
+  .wrap{width:min(1120px,92vw);margin-inline:auto;display:flex;flex-direction:column;gap:clamp(34px,6vw,72px)}
+
+  /* ── aurora: @property angle + color-mix + oklch, all interpolatable ── */
+  .hero{position:relative;padding:clamp(56px,12vh,120px) 0 clamp(30px,6vh,60px);isolation:isolate}
+  .hero::before{
+    content:"";position:absolute;inset:-40% -20% auto;z-index:-1;height:130%;
+    background:
+      conic-gradient(from var(--spin) at 30% 40%,
+        color-mix(in oklab,var(--violet) 55%,transparent),
+        color-mix(in oklab,var(--teal) 40%,transparent),
+        color-mix(in oklab,var(--amber) 30%,transparent),
+        color-mix(in oklab,var(--violet) 55%,transparent));
+    filter:blur(70px) saturate(1.2); opacity:.34;
+    animation:spin 26s linear infinite, breathe 7s ease-in-out infinite;
+    will-change:transform,opacity;
+  }
+  @keyframes spin{to{--spin:1turn}}
+  @keyframes breathe{50%{opacity:.5;transform:scale(1.04)}}
+
+  .eyebrow{font-size:.7rem;letter-spacing:.42em;text-transform:uppercase;color:var(--teal);
+    display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  .eyebrow::before{content:"";inline-size:44px;block-size:1px;background:linear-gradient(90deg,transparent,var(--teal))}
+
+  h1{
+    font-family:var(--sans);font-weight:700;letter-spacing:-.03em;line-height:1.02;
+    font-size:clamp(2.6rem,1rem + 8vw,6.4rem);text-wrap:balance;max-width:16ch;
+    background:linear-gradient(100deg,#fff 10%,color-mix(in oklab,var(--violet) 80%,#fff) 55%,var(--teal));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    padding-bottom:.08em;
+  }
+  h1 em{font-style:normal;color:var(--amber);-webkit-text-fill-color:var(--amber)}
+  .lede{margin-top:22px;max-width:62ch;font-size:var(--step);color:var(--dim);text-wrap:pretty}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+  .btn{
+    --h:mod(calc(var(--i,0) * 0 + 196),360);
+    display:inline-flex;align-items:center;gap:9px;text-decoration:none;cursor:pointer;
+    font:inherit;font-size:.86rem;letter-spacing:.1em;text-transform:uppercase;
+    padding:.85em 1.5em;border-radius:999px;border:1px solid var(--line);
+    background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    color:var(--ink);transition:transform .25s var(--ease),border-color .25s,background .25s,color .25s;
+  }
+  .btn:hover{transform:translateY(-2px);border-color:var(--violet);color:#fff}
+  .btn.primary{
+    background:linear-gradient(100deg,color-mix(in oklab,var(--violet) 70%,#120f22),color-mix(in oklab,var(--teal) 45%,#0b1418));
+    border-color:color-mix(in oklab,var(--violet) 60%,transparent);color:#fff;
+    box-shadow:0 14px 40px -18px color-mix(in oklab,var(--violet) 80%,transparent);
+  }
+  .btn.primary:hover{box-shadow:0 20px 50px -18px color-mix(in oklab,var(--teal) 70%,transparent)}
+  .btn[data-tag="NEW"]::after{
+    content:"NEW";font-size:.6rem;letter-spacing:.16em;font-weight:700;color:#05060a;
+    background:var(--teal);border-radius:5px;padding:.15em .45em;
+  }
+
+  /* ── doors ── */
+  .doors{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+  .door{
+    position:relative;display:flex;flex-direction:column;gap:6px;text-decoration:none;
+    padding:20px 20px 18px;border:1px solid var(--line);border-radius:16px;
+    background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));
+    container-type:inline-size;overflow:hidden;
+    transition:transform .3s var(--ease),border-color .3s,background .3s;
+  }
+  .door::after{
+    content:"";position:absolute;inset:auto -30% -60% auto;inline-size:70%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle,color-mix(in oklab,var(--violet) 55%,transparent),transparent 70%);
+    opacity:0;transition:opacity .35s;pointer-events:none;
+  }
+  .door:hover,.door:focus-visible{transform:translateY(-4px);border-color:color-mix(in oklab,var(--violet) 55%,transparent)}
+  .door:hover::after{opacity:.5}
+  .door .k{font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:var(--teal)}
+  .door .n{font-family:var(--sans);font-size:1.5rem;font-weight:650;letter-spacing:-.02em;text-wrap:balance}
+  .door .d{font-size:.82rem;color:var(--dim);text-wrap:pretty}
+  .door .go{margin-top:auto;padding-top:14px;font-size:.72rem;letter-spacing:.2em;color:var(--violet)}
+  .door .go span{display:inline-block;transition:transform .3s var(--ease)}
+  .door:hover .go span{transform:translateX(6px)}
+  @container (min-width:26rem){ .door{flex-direction:row;align-items:flex-start;gap:18px} .door .go{margin-top:0;padding-top:4px;white-space:nowrap} }
+
+  /* ── capability grid: subgrid alignment ── */
+  .caps{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+  .cap{display:grid;grid-template-rows:subgrid;grid-row:span 3;gap:6px;
+    padding:20px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.022)}
+  .cap h3{font-family:var(--sans);font-size:1.06rem;letter-spacing:-.01em;text-wrap:balance}
+  .cap h3::before{content:attr(data-glyph);margin-right:.5em;color:var(--amber)}
+  .cap p{font-size:.85rem;color:var(--dim);text-wrap:pretty}
+  .cap .meta{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);opacity:.85}
+
+  /* ── CSS math strip: round() / mod() / trig() / oklch, with a hard fallback ── */
+  .math{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .math .chip{
+    inline-size:72px;block-size:26px;border-radius:999px;
+    background:linear-gradient(90deg,var(--violet),var(--teal));opacity:.8;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  @supports (aspect-ratio: mod(10,3)) and (aspect-ratio: round(nearest,1,1)) and (opacity: trig(sin(45deg))){
+    .math .chip{
+      --h:mod(calc(150 + var(--i) * 47),360);
+      inline-size:round(nearest,calc(64px + var(--i) * 9px),8px);
+      background:oklch(68% .13 var(--h));
+      opacity:calc(.45 + .55 * trig(sin(calc(var(--i) * 40deg))));
+      transform:translateY(calc(trig(cos(calc(var(--i) * 45deg))) * 5px));
+    }
+  }
+
+  /* ── runtime readout ── */
+  .runtime{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,26px);background:var(--glass);
+    backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .runtime h2{font-family:var(--sans);font-size:1.15rem;letter-spacing:-.01em;margin-bottom:16px;text-wrap:balance}
+  .facts{display:grid;gap:10px 22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+  .fact{display:flex;justify-content:space-between;gap:14px;border-bottom:1px dashed rgba(255,255,255,.08);
+    padding-bottom:7px;font-size:.82rem}
+  .fact dt{color:var(--dim);letter-spacing:.06em}
+  .fact dd{color:var(--teal);text-align:right;word-break:break-word}
+
+  /* ── FAQ with ::details-content + interpolate-size ── */
+  .faq{display:flex;flex-direction:column;gap:10px}
+  details{
+    border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);
+    interpolate-size:allow-keywords;
+  }
+  details::details-content{block-size:0;content-visibility:hidden;overflow:clip;
+    transition:content-visibility .4s allow-discrete,block-size .4s var(--ease) allow-discrete}
+  details[open]::details-content{content-visibility:visible;block-size:auto}
+  summary{cursor:pointer;list-style:none;padding:16px 20px;font-size:.95rem;display:flex;justify-content:space-between;gap:12px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--teal);transition:transform .3s var(--ease)}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{padding:0 20px 18px;color:var(--dim);font-size:.87rem;text-wrap:pretty;max-width:74ch}
+
+  footer{border-top:1px solid var(--line);padding:34px 0 60px;display:flex;flex-wrap:wrap;gap:18px;
+    justify-content:space-between;align-items:center;font-size:.78rem;color:var(--dim)}
+  footer .sig{letter-spacing:.24em;text-transform:uppercase;font-size:.68rem;opacity:.7}
+}
+
+@layer utilities {
+  /* scroll-driven reveal — only when motion is welcome */
+  @media (prefers-reduced-motion:no-preference){
+    .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 26%}
+    @keyframes rv{from{opacity:0;transform:translateY(26px) scale(.985);filter:blur(6px)}
+                  to{opacity:1;transform:none;filter:blur(0)}}
+    .hero h1,.hero .lede,.hero .cta{animation:rise .9s var(--ease) both}
+    .hero .lede{animation-delay:.1s}.hero .cta{animation-delay:.2s}
+    @keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+  }
+  @starting-style{ .hero h1{opacity:0;transform:translateY(20px)} }
+  body:has(dialog[open]){overflow:hidden}
+  .card:has(a:hover){border-color:color-mix(in oklab,var(--teal) 50%,transparent)}
+  @media (forced-colors:active){
+    .btn,.door,.cap,details{border:1px solid CanvasText}
+    h1{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}
+  }
+  @media (prefers-contrast:more){ :root{--dim:rgba(230,225,255,.8);--line:rgba(255,255,255,.3)} }
+  @media (scripting:none){ .js-only{display:none !important} }
+  .sr{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+
+/* ── popover + dialog ── */
+[popover]{
+  border:1px solid var(--line);border-radius:18px;background:#0a0913;color:var(--ink);
+  padding:24px;max-width:min(520px,88vw);box-shadow:0 30px 80px -30px #000;
+  opacity:0;transform:translateY(10px) scale(.97);transition:opacity .3s,transform .3s,overlay .3s allow-discrete,display .3s allow-discrete;
+}
+[popover]:popover-open{opacity:1;transform:none}
+@starting-style{ [popover]:popover-open{opacity:0;transform:translateY(10px) scale(.97)} }
+[popover]::backdrop{background:rgba(3,3,8,.7);backdrop-filter:blur(6px)}
+dialog{border:1px solid var(--line);border-radius:20px;background:#0a0913;color:var(--ink);padding:0;max-width:min(560px,90vw)}
+dialog::backdrop{background:rgba(3,3,8,.72);backdrop-filter:blur(8px)}
+dialog .in{padding:26px}
+dialog h2{font-family:var(--sans);font-size:1.4rem;margin-bottom:10px;text-wrap:balance}
+dialog p{color:var(--dim);font-size:.9rem;margin-bottom:18px}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header class="hero">
+    <p class="eyebrow">stw-enthea-8b · landing</p>
+    <h1>The geometry of the substrate <em>within</em>.</h1>
+    <p class="lede">
+      <strong>8b-enthea</strong> is the front door of the ENTHEA altered-state visual synthesizer —
+      twenty-nine live WebGL2 states driven by p/q rational math, WASM kernels, a Web Worker and the
+      432 · 528 · 852 · 963 Hz Triad. Zero tracking, zero assets, one file.
+    </p>
+    <div class="cta">
+      <a class="btn primary" href="https://viz.vaked.dev/" rel="external noopener" referrerpolicy="strict-origin-when-cross-origin">launch the synthesizer</a>
+      <button class="btn" id="manifestoBtn" popovertarget="manifesto">read the manifesto</button>
+      <button class="btn js-only" id="doorsBtn" commandfor="doorsDlg" command="show-modal">the doors</button>
+    </div>
+  </header>
+
+  <section class="rv" aria-labelledby="doors-h">
+    <p class="eyebrow" id="doors-h">five doors</p>
+    <div class="doors">
+      <a class="door" href="https://enthea.vaked.dev/" rel="external noopener" referrerpolicy="strict-origin-when-cross-origin">
+        <span class="k">8b-enthea</span>
+        <span class="n">enthea</span>
+        <span class="d">This landing — the ENTHEA brand surface, runtime facts and manifesto.</span>
+        <span class="go">stay here <span>→</span></span>
+      </a>
+      <a class="door" href="https://8b.is/documentation" rel="external noopener" referrerpolicy="strict-origin-when-cross-origin">
+        <span class="k">docs</span>
+        <span class="n">documentation</span>
+        <span class="d">The 8b.is documentation tree: architecture, fleet, MEM|8 and the wire protocols.</span>
+        <span class="go">open docs <span>→</span></span>
+      </a>
+      <a class="door" href="https://8b.is/" rel="external noopener" referrerpolicy="strict-origin-when-cross-origin">
+        <span class="k">8b.is</span>
+        <span class="n">the constellation</span>
+        <span class="d">Canonical home of the 8b.is surface — redirects to 8b.is.</span>
+        <span class="go">go <span>→</span></span>
+      </a>
+      <a class="door" href="https://ayeos.com/" rel="external noopener" referrerpolicy="strict-origin-when-cross-origin">
+        <span class="k">ayeOS</span>
+        <span class="n">ayeos.com</span>
+        <span class="d">The operator system of the mesh — ayeOS lives at ayeos.com.</span>
+        <span class="go">boot <span>→</span></span>
+      </a>
+      <a class="door" href="https://g8t.is/" data-tag="NEW" rel="external noopener" referrerpolicy="strict-origin-when-cross-origin">
+        <span class="k">g8t.is · new github</span>
+        <span class="n">g8t.is <sup>NEW</sup></span>
+        <span class="d">The new forge: Capsela benchmarks, cycle-golf bounties and the Foken scoreboard.</span>
+        <span class="go">forge <span>→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="rv" aria-labelledby="cap-h">
+    <p class="eyebrow" id="cap-h">what runs in one file</p>
+    <div class="caps">
+      <article class="cap">
+        <h3 data-glyph="◈">29 WebGL2 states</h3>
+        <p>Klüver form constants, Turing flux, Gray–Scott, Mandelbox, Chladni cymatics and the rest of the ring — one context, one draw call per state.</p>
+        <span class="meta">webgl2 · 432hz frame clock</span>
+      </article>
+      <article class="cap">
+        <h3 data-glyph="ƒ">p/q rational math</h3>
+        <p>Every frequency ratio is a reduced fraction: 432:528 = 9:11, 528:852 = 44:71. No floats in the ledger, only integers and their gcd.</p>
+        <span class="meta">stern–brocot · integer only</span>
+      </article>
+      <article class="cap">
+        <h3 data-glyph="⚙">WASM + Worker</h3>
+        <p>The graph kernel and the frame budget run off the main thread; the hot loops compile to WebAssembly so the compositor keeps its headroom.</p>
+        <span class="meta">transferrable · no jank</span>
+      </article>
+      <article class="cap">
+        <h3 data-glyph="◎">edge-hardened</h3>
+        <p>Hash-locked CSP, no <code>unsafe-inline</code> scripts, HSTS, COOP/COEP (cross-origin isolated → SharedArrayBuffer), and a same-origin telemetry proxy.</p>
+        <span class="meta">owasp · a1–a10</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="rv" aria-labelledby="math-h">
+    <p class="eyebrow" id="math-h">css math · round · mod · trig · oklch</p>
+    <div class="math" id="mathStrip" aria-hidden="true"></div>
+  </section>
+
+  <section class="runtime rv" aria-labelledby="rt-h">
+    <h2 id="rt-h">live runtime — measured, not claimed</h2>
+    <dl class="facts" id="facts"></dl>
+  </section>
+
+  <section class="faq rv" aria-labelledby="faq-h">
+    <p class="eyebrow" id="faq-h">frequently asked</p>
+    <details>
+      <summary>Why is there no analytics?</summary>
+      <p>There is nothing to measure that we are willing to store. The page reports its own runtime back to you in the panel above, and that number never leaves your browser.</p>
+    </details>
+    <details>
+      <summary>What does “cross-origin isolated” buy me?</summary>
+      <p>COOP <code>same-origin</code> plus COEP <code>require-corp</code> unlock SharedArrayBuffer, high-resolution timers and <code>measureUserAgentSpecificMemory()</code>. It also means every subresource has to opt in — which is exactly the discipline we want.</p>
+    </details>
+    <details>
+      <summary>Where does the ESP32 Triad fit?</summary>
+      <p>Coherence and entropy arrive from the Triad over a same-origin edge proxy, so the browser never has to solve a cross-origin challenge. Sliders follow the numbers, clamped, on every frame.</p>
+    </details>
+  </section>
+
+  <footer>
+    <span class="sig">,oO'*'Oo. · {&lt;3,&lt;3,&lt;3}+1 · 432·528·852·963 Hz</span>
+    <span id="build">stw-enthea-8b v2.42.8</span>
+  </footer>
+</main>
+
+<div id="manifesto" popover>
+  <h2 style="font-family:var(--sans);font-size:1.2rem;margin-bottom:10px">the manifesto</h2>
+  <p style="color:var(--dim);font-size:.9rem">One file. No frameworks, no telemetry, no third-party script. Every number on this page is computed in your tab and shown to you, not sold. The substrate is the point.</p>
+  <form method="dialog" style="margin-top:16px"><button class="btn" value="close">close</button></form>
+</div>
+
+<dialog id="doorsDlg" aria-labelledby="dlg-h">
+  <div class="in">
+    <h2 id="dlg-h">pick a door</h2>
+    <p>All five leave from here. Each carries an explicit <code>rel</code> and <code>referrerpolicy</code> so the referrer is exactly the origin — never the path.</p>
+    <div class="doors">
+      <a class="door" href="https://viz.vaked.dev/" rel="external noopener" referrerpolicy="strict-origin-when-cross-origin"><span class="k">app</span><span class="n">ENTHEA</span><span class="go">launch <span>→</span></span></a>
+      <a class="door" href="https://8b.is/documentation" rel="external noopener" referrerpolicy="strict-origin-when-cross-origin"><span class="k">docs</span><span class="n">documentation</span><span class="go">read <span>→</span></span></a>
+      <a class="door" href="https://8b.is/" rel="external noopener" referrerpolicy="strict-origin-when-cross-origin"><span class="k">8b.is</span><span class="n">constellation</span><span class="go">go <span>→</span></span></a>
+      <a class="door" href="https://ayeos.com/" rel="external noopener" referrerpolicy="strict-origin-when-cross-origin"><span class="k">ayeOS</span><span class="n">ayeos.com</span><span class="go">boot <span>→</span></span></a>
+      <a class="door" href="https://g8t.is/" rel="external noopener" referrerpolicy="strict-origin-when-cross-origin"><span class="k">new github</span><span class="n">g8t.is</span><span class="go">forge <span>→</span></span></a>
+    </div>
+    <form method="dialog" style="margin-top:18px"><button class="btn" value="close">close</button></form>
+  </div>
+</dialog>
+
+<script>
+/* 8b-enthea landing — no libraries, no innerHTML, textContent only */
+(function () {
+  "use strict";
+  var $ = function (s) { return document.querySelector(s); };
+  var out = function (dt, dd) {
+    var row = document.createElement("div"); row.className = "fact";
+    var k = document.createElement("dt"); k.textContent = dt;
+    var v = document.createElement("dd"); v.textContent = String(dd);
+    row.append(k, v); $("#facts").append(row);
+  };
+  var safe = function (label, fn) {
+    try { out(label, fn()); } catch (e) { out(label, "not exposed · " + e.name); }
+  };
+
+  /* CSS math strip: round() / mod() / trig() do the layout, JS only stamps --i */
+  var strip = $("#mathStrip");
+  for (var i = 0; i < 9; i++) {
+    var c = document.createElement("span");
+    c.className = "chip"; c.style.setProperty("--i", String(i));
+    strip.append(c);
+  }
+
+  /* runtime facts — every one read live from a real Web API */
+  var nav = navigator;
+  out("hardwareConcurrency", (nav.hardwareConcurrency || "?") + " logical cores");
+  out("deviceMemory", (nav.deviceMemory ? "~" + nav.deviceMemory + " GB" : "not exposed"));
+  out("crossOriginIsolated", String(window.crossOriginIsolated) + (window.crossOriginIsolated ? " · SharedArrayBuffer ✓" : ""));
+  out("url.canParse", String(typeof URL !== "undefined" && typeof URL.canParse === "function"));
+  safe("Intl.NumberFormat().formatRange", function () { return new Intl.NumberFormat().formatRange(432, 963); });
+  safe("Intl units", function () { return new Intl.NumberFormat("en", { style: "unit", unit: "bit", unitDisplay: "short" }).format(528); });
+  out("update rate", matchMedia("(update: fast)").matches ? "fast" : "slow/unknown");
+  out("reduced motion", matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduce" : "no-preference");
+  out("CSS if() ternary", (window.CSS && CSS.supports) ? String(CSS.supports("color", "if(style(--a: 1): red; else: blue)")) : "unsupported");
+  out("CSS anchor positioning", (window.CSS && CSS.supports) ? String(CSS.supports("position-anchor", "--a")) : "unsupported");
+  out("prerendering", String(document.prerendering === true));
+
+  if (nav.storage && nav.storage.estimate) {
+    nav.storage.estimate().then(function (e) {
+      out("storage quota", (e.quota / 1048576).toFixed(1) + " MB · " + (e.usage / 1048576).toFixed(2) + " MB used");
+    }).catch(function () {});
+  }
+  if (window.performance && performance.measureUserAgentSpecificMemory) {
+    var task = window.scheduler && scheduler.postTask ? function (f) { scheduler.postTask(f, { priority: "background" }); }
+                                                        : function (f) { setTimeout(f, 0); };
+    task(function () {
+      performance.measureUserAgentSpecificMemory().then(function (m) {
+        out("page memory", (m.bytes / 1048576).toFixed(2) + " MB (UA-specific)");
+      }).catch(function () {});
+    });
+  }
+
+  /* doors dialog: native commandfor/command when available, plain JS otherwise */
+  var dlg = $("#doorsDlg"), btn = $("#doorsBtn");
+  var nativeInvokers = "command" in HTMLButtonElement.prototype;
+  if (!nativeInvokers && dlg && typeof dlg.showModal === "function") {
+    btn.addEventListener("click", function () { dlg.showModal(); });
+    var ctl = new AbortController();
+    dlg.addEventListener("close", function () { ctl.abort(); }, { signal: ctl.signal });
+  } else if (!nativeInvokers && dlg) {
+    btn.hidden = true;
+  }
+  if (dlg) dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>

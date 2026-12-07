@@ -1,9 +1,27 @@
 {
-  "name": "viz.vaked.dev",
-  "short_name": "viz",
+  "name": "ENTHEA — Altered-State Visual Synthesizer",
+  "short_name": "ENTHEA",
   "description": "ENTHEA — real-time psychedelic visual synthesizer · the geometry of the substrate within",
+  "id": "/",
   "start_url": "/",
+  "scope": "/",
   "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
   "background_color": "#05060a",
-  "theme_color": "#05060a"
+  "theme_color": "#05060a",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["entertainment", "graphics", "music"],
+  "prefer_related_applications": false,
+  "icons": [
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Voice — listen via Kokoro", "url": "/voice.html", "description": "the synthesizer listens and answers" },
+    { "name": "The science", "url": "/?panel=science", "description": "open the underlying geometry of the current state" }
+  ]
 }

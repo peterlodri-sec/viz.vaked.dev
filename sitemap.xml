@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://viz.vaked.dev/</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://viz.vaked.dev/og-image.png</image:loc>
+      <image:title>ENTHEA — Altered-State Visual Synthesizer</image:title>
+      <image:caption>29 live WebGL2 states driven by audio, cursor and ESP32 Triad telemetry</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://viz.vaked.dev/voice.html</loc>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+</urlset>

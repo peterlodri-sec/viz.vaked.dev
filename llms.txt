@@ -1,0 +1,51 @@
+# ENTHEA — Altered-State Visual Synthesizer
+
+> viz.vaked.dev is a single-file, zero-asset, real-time visual synthesizer for altered-state geometry.
+> 29 WebGL2 states render live in the browser — no frameworks, no images, no video, no analytics.
+> Everything on screen is math: reaction-diffusion, raymarched fractals, eigenmodes, quasigroups and lattice waves.
+> AGPL-3.0 · built by Péter Lódri / 8b-is · version 2.42.8.
+
+ENTHEA is best described as an instrument, not a page: sliders, pills and toggles mutate shader uniforms
+while a monospace HUD prints the exact equations in use (Klüver transform constants, Gray–Scott parameters,
+Mandelbox scale, PSL(2,ℤ) depth, circle-map winding).
+
+## Pages
+
+- [Home](https://viz.vaked.dev/): the synthesizer — 29 states, audio reactivity, scene snapshots, WebMIDI, Web Serial.
+- [Voice](https://viz.vaked.dev/voice.html): the listening companion — Kokoro TTS on :8430/:8420, answers in text.
+- [The Science](https://viz.vaked.dev/SCIENCE.md): the underlying geometry, references and safety framing.
+
+## Source & mirrors
+
+- [GitHub](https://github.com/peterlodri-sec/viz.vaked.dev): origin mirror.
+- [Codeberg](https://codeberg.org/peterlodri-sec/viz.vaked.dev): AGPL mirror.
+- [Forgejo · 8b-is](https://git.8s.is/8b-is/stw-enthea-8b): sovereign home of stw-enthea-8b.
+- [README](https://viz.vaked.dev/README.md): install, controls, keyboard map.
+
+## The 29 states
+
+FORM CONSTANTS · NEURAL FIELD · TURING FLUX · SACRED GEOM · BREATHING WALLS · HYPERSPACE · HYPERBOLIC ·
+ENTOPTIC · QUASICRYSTAL · CYMATICS · IMAGE WARP · CELLULAR VINES · DRAGONSCALES · WAVEFORM · FRACTAL ·
+PARTICLE FLOW · WEIER WELLS · BLASCHKE · INDRA ARNOLD · GAUSSIAN HALO · DEFECT GAS · PENTAGRID LOOM ·
+ATOMIC BEAT · DENOM DESCENT · WAVE CRYSTAL PHASE · PORTAL VORTEX FIELD (and the rest of the mode ring).
+
+Each state exposes its own equation in the math HUD (`∑`), so the page doubles as a live notebook of
+psychedelic-geometry literature: Klüver (1928), Bressloff–Cowan (2001), Turing (1952), Gray–Scott,
+Chladni (1787), Mandelbox (Alekseyev), PSL(2,ℤ) fundamental domains, Blaschke products, Schottky groups.
+
+## Hardware & telemetry
+
+- ESP32-S3 Triad bridge at `esp32.vaked.dev/api/triad.json` and `127.0.0.1:8088/api/engine` (432 · 528 · 852 · 963 Hz).
+- 8b-is-music / 8b-is-engine feed: quant65k layers, SpherePOP chord, CT-000 routing holds.
+- WebMIDI CC mapping, Web Serial at 115200, Web Audio analyser (7 bands + centroid/flux/crest/bpm).
+
+## Optional
+
+- [AGPL-3.0 license](https://viz.vaked.dev/LICENSE)
+- [Web app manifest](https://viz.vaked.dev/site.webmanifest)
+
+## Details
+
+- Zero third-party requests: the page only ever talks to `esp32.vaked.dev` and `music.vaked.dev`, both optional.
+- Runs offline once loaded; `no-store` caching so a reload always gets the current build.
+- Motion respects `prefers-reduced-motion`; WebGL quality auto-scales to hold the frame budget.
